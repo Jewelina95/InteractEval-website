@@ -40,8 +40,14 @@ assert.doesNotMatch(home, /class="method-steps?"/);
 assert.match(home, /<figure id="evaluation-diagram" class="method-diagram"/);
 assert.match(home, /<h3 id="evaluation-diagram-heading">Architecture<\/h3>/);
 assert.ok(home.indexOf('id="system-overview-heading"') < home.indexOf('id="evaluation-diagram"'));
-assert.match(home, /href="[^"]*interactnet-pipeline-v173\.pdf/);
-assert.match(home, /src="[^"]*interactnet-pipeline-v173\.svg" width="2265" height="925"/);
+const architecture = home.match(/<figure id="evaluation-diagram"[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+const pdfPath = architecture.match(/href="(\.\/assets\/research\/pipeline\/interactnet-pipeline-v\d+\.pdf)"/)?.[1];
+const imagePath = architecture.match(/src="(\.\/assets\/research\/pipeline\/interactnet-pipeline-v\d+\.svg)" width="2265" height="925"/)?.[1];
+assert.ok(pdfPath && imagePath, 'Architecture must render a pipeline diagram and link to its PDF');
+assert.equal(pdfPath.replace(/\.pdf$/, ''), imagePath.replace(/\.svg$/, ''), 'Architecture SVG and PDF must use the same revision');
+for (const asset of [pdfPath, imagePath]) {
+  assert.ok(fs.statSync(new URL('../' + asset, import.meta.url)).size > 0, asset);
+}
 assert.doesNotMatch(home, /interactnet-world-architecture-v168/);
 assert.doesNotMatch(home, /interactnet-pipeline-v168-black-gold/);
 assert.doesNotMatch(home, /id="evaluation-results-heading"/);
