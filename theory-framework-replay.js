@@ -38,6 +38,7 @@ window.interactNetTheory = (() => {
           <h2 id="theory-story-title">Theoretical foundations</h2>
           <button class="theory-replay" type="button" hidden aria-label="Replay animation" title="Replay animation"><span class="replay-glyph" aria-hidden="true"></span></button>
         </header>
+        <div class="theory-synthesis">
         <div class="theory-layout">
           <img class="theory-stack" src="${image}" width="1280" height="854" alt="" decoding="async" style="clip-path:${stackClip}"/>
           ${layers.map(({name, art, title, bridge, alt, clip}) => `
@@ -94,14 +95,13 @@ window.interactNetTheory = (() => {
  </section>
           </div>
         </div>
-        <section class="foundation-measurement" aria-labelledby="foundation-measurement-heading">
-          <header><span>Measurement of interactive intelligence</span><h3 id="foundation-measurement-heading">From theoretical claims to behavioral records</h3></header>
-          <div class="foundation-measurement-top"><div><b>Evidence and adjudication</b><span>The interaction trajectory induces a measurement record through <var>M<sub>e</sub>(dy | τ)</var>.</span></div><div><b>Reconstruction + Judge</b><span>Evaluator record <var>H<sub>t</sub><sup>0</sup></var> → reconstruction <var>r<sub>t</sub></var> → six graded records <var>Y<sub>e</sub></var></span></div></div>
-          <div class="foundation-demand-groups">${[['Passive execution',0,2],['Interactive adaptation',2,4],['Proactive promotion',4,6]].map(([title,lo,hi])=>`<div><h4>${title}</h4>${capabilities.slice(lo,hi).map(([label],i)=>`<p><b>L${lo+i+1}</b><span>${label}</span></p>`).join('')}</div>`).join('')}</div>
-          <div class="foundation-profile"><b>Theoretical measurement profile</b><div><span>Effective action</span><span>World development</span><span>Warranted origination + exercise</span><span>Development of directions</span></div></div>
-          <p class="foundation-calibration">Controlled comparisons connect behavioral measurements to the corresponding profile coordinates.</p>
-          <details class="theory-details"><summary>Behavioral claims and measurement validity</summary><dl>${capabilities.map(([label,description],i)=>`<dt>L${i+1} · ${label}</dt><dd>${description}</dd>`).join('')}<dt>L6 and Dev</dt><dd>L6 concerns coherent pursuit irrespective of origination or exercised warrant. Dev additionally requires substantive contribution.</dd><dt>Profile coordinates</dt><dd>Eq. 28 separates policy consequences from conduct under controlled origination and development opportunities. Behavioral grades and their aggregate require calibration to estimate those counterfactual coordinates.</dd><dt>Opportunity and utilization</dt><dd>Exposure, opportunity incidence, utilization, and history selection have distinct roles (Eqs. 24–27). More observed origination alone does not isolate controlled utilization.</dd></dl></details>
-        </section>
+        <aside class="theory-synthesis-measurement" aria-labelledby="foundation-measurement-heading">
+          <div class="theory-synthesis-card"><header><span>Evidence from all three theories</span><h3 id="foundation-measurement-heading">Capability adjudication</h3></header>
+          <div class="theory-synthesis-groups">${[['Passive execution',0,2],['Interactive adaptation',2,4],['Proactive promotion',4,6]].map(([title,lo,hi])=>`<div><h4>${title}</h4>${capabilities.slice(lo,hi).map(([label],i)=>`<p><b>L${lo+i+1}</b><span>${label}</span></p>`).join('')}</div>`).join('')}</div>
+          <div class="theory-synthesis-record">Measurement record <var>Y<sub>e</sub></var></div></div>
+          <details class="theory-details"><summary>Definitions and measurement</summary><dl><dt>Evidence and adjudication</dt><dd>The complete evidence and judgment process instantiates Mₑ(dy | τ). The output Yₑ contains six graded behavioral records.</dd>${capabilities.map(([label,description],i)=>`<dt>L${i+1} · ${label}</dt><dd>${description}</dd>`).join('')}<dt>L6 and Dev</dt><dd>L6 concerns coherent pursuit irrespective of origination or exercised warrant. Dev additionally requires substantive contribution.</dd><dt>Profile coordinates</dt><dd>Eq. 28 separates policy consequences from conduct under controlled origination and development opportunities. Behavioral grades and their aggregate require calibration to estimate those counterfactual coordinates.</dd><dt>Opportunity and utilization</dt><dd>Exposure, opportunity incidence, utilization, and history selection have distinct roles (Eqs. 24–27). More observed origination alone does not isolate controlled utilization.</dd></dl></details>
+        </aside>
+        </div>
       </div>
     </section>`;
   }
