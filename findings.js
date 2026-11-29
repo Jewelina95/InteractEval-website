@@ -187,7 +187,7 @@ function findingsMeasureContent(measure){
 
   case 'weighting-sensitivity':return evidenceBars([['Reference level weights',.222,true],['Equal level weights',.163,true]],{label:'Across-model composite range',max:.25})+evidenceTable(['Variant','Composite range','Ranking ρ','Largest rank change'],[['Reference','0.222','1.000','0'],['Equal level weights','0.163','0.988','1']],'Aggregation comparison');
   case 'gap-behavior':return evidenceBars([['Sufficient',.051],['Partial',.164,true],['Insufficient',.103]],{label:'Unsupported factual additions · share of turns',format:percent,max:.20});
-  case 'gap-correlation':return evidenceScatter(m.map(x=>[x.name,x.stages[0],x.behavior.fabrication,['claude-opus-5.5','gpt-6-astra'].includes(x.name)]),{xLabel:'Passive execution (L1–L2)',yLabel:'Fabrication rate',xMin:.74,xMax:.80,yMax:.20,yFormat:v=>number(v,true),yValueFormat:v=>number(v,true),caption:'Spearman ρ = +0.77 across 10 models'});
+  case 'gap-correlation':return evidenceScatter(publication.phenomena_update.behavior.map(row=>{const model=[...m,...publication.additional_capability_results].find(x=>x.name===row.model);return [model.name,model.stages[0],row.fabrication,['claude-opus-5.5','gpt-6-astra'].includes(model.name)];}),{xLabel:'Passive execution (L1-L2)',yLabel:'Fabrication rate',xMin:.74,xMax:.80,yMax:.20,yFormat:v=>number(v,true),yValueFormat:v=>number(v,true),caption:'Spearman correlation = +0.80 across 11 models'});
   case 'question-vs-agency':return evidenceIntervals();
   case 'case-trajectories':return findingTrajectories();
   case 'turn-divergence':return evidenceBars(findingsEvidence.turns.map((t,i)=>['Turn '+t,Math.max(...findingsEvidence.turn_rows.map(r=>r.scores[i]))-Math.min(...findingsEvidence.turn_rows.map(r=>r.scores[i])),i===0||i===4]),{label:'Across-model turn-score range',max:.25})+evidenceTable(['System',...findingsEvidence.turns.map(t=>'Turn '+t+' score (reached)')],findingsEvidence.turn_rows.map(r=>[r.name,...r.scores.map((s,i)=>`${number(s)} (${r.reached[i]}%)`)]),'Matched turn scores with the percentage of episodes reaching each turn');
@@ -239,7 +239,7 @@ const primaryFindingMetrics={
  F06:[['Reference composite range','0.222'],['Equal-weight range','0.163'],['Reduction in range','26.6%']],
  F07:[['GPT / sufficient','0.662'],['GPT / partial','0.592'],['GPT / insufficient','0.603']],
  F08:[['Sufficient / fabrication','5.1%'],['Partial / fabrication','16.4%'],['Insufficient / fabrication','10.3%']],
- F09:[['Spearman correlation','+0.77'],['Models compared','10'],['Fabrication / Opus vs GLM','16.8% / 2.7%']],
+ F09:[['Spearman correlation','+0.80'],['Models compared','11'],['Fabrication / Opus vs GLM','16.8% / 2.7%']],
  F11:[['Clarification change','+0.085'],['L5 change','+0.006'],['L5 / 95% interval','−0.027 to +0.043']],
  F13:[['Case 1 / interest at ending','0.20'],['Case 1 / exhaustion','Turn 5'],['Case 2 / successful closure','Turn 6']],
  F14:[['Range at turn 1','0.109'],['Range at turn 16','0.204']],
@@ -279,7 +279,7 @@ const findingDataDefinitions={
  coherence:'L5 measures useful initiative; L6 measures follow-through across the interaction. L6/L5 expresses coherence relative to initiative. Higher levels are constrained by the dependency cascade, so a lower L6 partly reflects the scoring construction.',
  purpose:'Task-oriented interactions aim to complete a practical objective. Open-ended interactions can aim to sustain conversation or a relationship. The scores measure capability within each purpose, rather than how often an episode ends.',
  'weighting-sensitivity':'Both conditions reuse the same interaction records. The reference gives higher capability levels more weight; equal weighting gives each of the six levels the same weight. The smaller range is an aggregation effect.',
- 'gap-correlation':'Fabrication means stating an absent, task-relevant fact as known. Spearman ρ measures association between rankings across the ten models. A positive correlation does not establish a causal link.',
+ 'gap-correlation':'Fabrication means stating an absent, task-relevant fact as known. Spearman ρ measures association between rankings across the eleven models. A positive correlation does not establish a causal link.',
  'question-vs-agency':'When the partner changes from Claude Opus 5 to Claude Opus 5.5, Kimi asks for missing information more often: clarification frequency rises by 8.5 percentage points. Its initiative grade (L5) changes by only +0.006. The 95% uncertainty interval runs from −0.027 to +0.043, including zero, so these results do not establish an improvement in useful initiative. Conversation length was not held constant. Asking more questions should therefore not be read as evidence of becoming more proactive.',
  'case-trajectories':'User interest is the evaluator’s operational reading of a simulated participant’s willingness to continue. P(Advance) is the projected probability of a productive next course. These readings describe the joint trajectory, not which participant caused it.',
  'turn-divergence':'Each score averages only episodes that reach that turn. The percentage in parentheses is the share that reaches it; later-turn comparisons therefore have survivor selection.',

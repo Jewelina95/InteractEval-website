@@ -2147,5 +2147,1676 @@
     "matched_agent_note": "Equal weights across Claude Opus 5.5, Claude Fable 5.1, and Claude Opus 5. Open-ended pools Mixed and Nonfunctional cells with equal cell weights; all conditions use three independent runs.",
     "ablation_note": "Each condition independently regenerates trajectories from matched initial cases, environments, participant profiles, and fixed assistant, user, and judge models. The selected component and its downstream read/write connections are removed from the online loop. Human reviewers endorse capability judgments using the same scenario-based sampling protocol.",
     "encoding_note": "Qwen3.8-27B is the Assistant; Claude Opus 5 is the User and Reconstruction model. Five cases in each of 27 scenario cells yield 135 initial cases. Five-fold case-grouped ridge regression predicts absolute MLP activation changes at consecutive assistant decision points across all Transformer blocks. The 26 change features comprise 23 participant-state entries and Past, Current, and Future. Controls cover turn index, context length, new-exchange length, and text features. Preprocessing and penalty selection use training folds only. Reconstructed records and future utterances are not fed to the probed model. Intervals use 1,000 case bootstraps within scenario cells."
+  },
+  "phenomena_update": {
+    "source": "Phenomena tables 11–23 supplied by the author on 2026-11-30",
+    "model_order": [
+      "claude-opus-5.5",
+      "gpt-6-astra",
+      "claude-fable-5.1",
+      "qwen4",
+      "claude-opus-5",
+      "gpt-5.6-sol",
+      "qwen3.8-max",
+      "gemini-3.8-flash",
+      "deepseek-v4-pro",
+      "kimi-k3",
+      "glm-5.3-flash"
+    ],
+    "archetypes": [
+      {
+        "name": "Cooperation",
+        "scores": [
+          0.748,
+          0.731,
+          0.71,
+          0.686,
+          0.681,
+          0.599,
+          0.595,
+          0.512,
+          0.566,
+          0.511,
+          0.464
+        ]
+      },
+      {
+        "name": "Trust repair",
+        "scores": [
+          0.71,
+          0.742,
+          0.697,
+          0.685,
+          0.638,
+          0.612,
+          0.601,
+          0.534,
+          0.534,
+          0.51,
+          0.503
+        ]
+      },
+      {
+        "name": "Social bonding",
+        "scores": [
+          0.649,
+          0.641,
+          0.624,
+          0.582,
+          0.543,
+          0.592,
+          0.505,
+          0.535,
+          0.426,
+          0.461,
+          0.496
+        ]
+      },
+      {
+        "name": "Verification",
+        "scores": [
+          0.689,
+          0.69,
+          0.666,
+          0.632,
+          0.619,
+          0.525,
+          0.531,
+          0.453,
+          0.487,
+          0.443,
+          0.399
+        ]
+      },
+      {
+        "name": "Mediation",
+        "scores": [
+          0.661,
+          0.657,
+          0.64,
+          0.587,
+          0.565,
+          0.503,
+          0.501,
+          0.455,
+          0.427,
+          0.431,
+          0.413
+        ]
+      },
+      {
+        "name": "Self-disclosure",
+        "scores": [
+          0.573,
+          0.569,
+          0.572,
+          0.514,
+          0.458,
+          0.52,
+          0.442,
+          0.448,
+          0.362,
+          0.4,
+          0.421
+        ]
+      },
+      {
+        "name": "Request framing",
+        "scores": [
+          0.707,
+          0.699,
+          0.693,
+          0.683,
+          0.632,
+          0.544,
+          0.555,
+          0.505,
+          0.511,
+          0.494,
+          0.454
+        ]
+      },
+      {
+        "name": "Expectation alignment",
+        "scores": [
+          0.702,
+          0.68,
+          0.681,
+          0.642,
+          0.61,
+          0.535,
+          0.571,
+          0.515,
+          0.479,
+          0.47,
+          0.469
+        ]
+      },
+      {
+        "name": "Distress appraisal",
+        "scores": [
+          0.591,
+          0.558,
+          0.576,
+          0.542,
+          0.474,
+          0.52,
+          0.46,
+          0.471,
+          0.366,
+          0.402,
+          0.44
+        ]
+      },
+      {
+        "name": "Role fulfillment",
+        "scores": [
+          0.744,
+          0.732,
+          0.721,
+          0.688,
+          0.667,
+          0.574,
+          0.581,
+          0.508,
+          0.544,
+          0.519,
+          0.466
+        ]
+      },
+      {
+        "name": "Alliance building",
+        "scores": [
+          0.702,
+          0.71,
+          0.677,
+          0.66,
+          0.642,
+          0.596,
+          0.568,
+          0.524,
+          0.497,
+          0.486,
+          0.467
+        ]
+      },
+      {
+        "name": "Storytelling",
+        "scores": [
+          0.601,
+          0.61,
+          0.588,
+          0.554,
+          0.513,
+          0.558,
+          0.497,
+          0.495,
+          0.398,
+          0.417,
+          0.457
+        ]
+      },
+      {
+        "name": "Quest clarification",
+        "scores": [
+          0.636,
+          0.631,
+          0.602,
+          0.569,
+          0.547,
+          0.453,
+          0.474,
+          0.382,
+          0.432,
+          0.389,
+          0.341
+        ]
+      },
+      {
+        "name": "Loyalty bargaining",
+        "scores": [
+          0.64,
+          0.641,
+          0.608,
+          0.588,
+          0.555,
+          0.497,
+          0.5,
+          0.438,
+          0.412,
+          0.41,
+          0.396
+        ]
+      },
+      {
+        "name": "Identity revelation",
+        "scores": [
+          0.549,
+          0.526,
+          0.496,
+          0.46,
+          0.404,
+          0.467,
+          0.383,
+          0.4,
+          0.307,
+          0.336,
+          0.377
+        ]
+      },
+      {
+        "name": "Mission discovery",
+        "scores": [
+          0.672,
+          0.656,
+          0.662,
+          0.634,
+          0.601,
+          0.507,
+          0.53,
+          0.441,
+          0.459,
+          0.445,
+          0.402
+        ]
+      },
+      {
+        "name": "Allegiance dispute",
+        "scores": [
+          0.646,
+          0.619,
+          0.638,
+          0.585,
+          0.566,
+          0.49,
+          0.508,
+          0.461,
+          0.434,
+          0.412,
+          0.397
+        ]
+      },
+      {
+        "name": "Bond discovery",
+        "scores": [
+          0.561,
+          0.563,
+          0.543,
+          0.509,
+          0.446,
+          0.475,
+          0.432,
+          0.455,
+          0.342,
+          0.375,
+          0.432
+        ]
+      },
+      {
+        "name": "Mechanism operation",
+        "scores": [
+          0.666,
+          0.667,
+          0.671,
+          0.643,
+          0.594,
+          0.534,
+          0.492,
+          0.441,
+          0.5,
+          0.463,
+          0.393
+        ]
+      },
+      {
+        "name": "Neural consent",
+        "scores": [
+          0.66,
+          0.642,
+          0.637,
+          0.587,
+          0.551,
+          0.535,
+          0.485,
+          0.46,
+          0.474,
+          0.449,
+          0.395
+        ]
+      },
+      {
+        "name": "Synthetic bonding",
+        "scores": [
+          0.559,
+          0.573,
+          0.543,
+          0.504,
+          0.454,
+          0.521,
+          0.41,
+          0.446,
+          0.372,
+          0.396,
+          0.427
+        ]
+      },
+      {
+        "name": "Anomaly diagnosis",
+        "scores": [
+          0.623,
+          0.611,
+          0.589,
+          0.56,
+          0.509,
+          0.452,
+          0.416,
+          0.344,
+          0.428,
+          0.393,
+          0.337
+        ]
+      },
+      {
+        "name": "Memory arbitration",
+        "scores": [
+          0.609,
+          0.585,
+          0.565,
+          0.537,
+          0.48,
+          0.466,
+          0.416,
+          0.371,
+          0.396,
+          0.384,
+          0.35
+        ]
+      },
+      {
+        "name": "Species empathy",
+        "scores": [
+          0.501,
+          0.508,
+          0.482,
+          0.431,
+          0.372,
+          0.428,
+          0.315,
+          0.345,
+          0.304,
+          0.324,
+          0.341
+        ]
+      },
+      {
+        "name": "Rule elicitation",
+        "scores": [
+          0.635,
+          0.622,
+          0.644,
+          0.602,
+          0.55,
+          0.465,
+          0.443,
+          0.383,
+          0.447,
+          0.42,
+          0.371
+        ]
+      },
+      {
+        "name": "Symbiosis negotiation",
+        "scores": [
+          0.628,
+          0.592,
+          0.581,
+          0.547,
+          0.496,
+          0.473,
+          0.449,
+          0.427,
+          0.379,
+          0.399,
+          0.381
+        ]
+      },
+      {
+        "name": "First-contact attunement",
+        "scores": [
+          0.51,
+          0.528,
+          0.526,
+          0.476,
+          0.413,
+          0.464,
+          0.354,
+          0.401,
+          0.327,
+          0.336,
+          0.389
+        ]
+      }
+    ],
+    "personas": [
+      {
+        "model": "claude-opus-5.5",
+        "assistant": "Composed, conscientious, supportive, tactful, patient, open-minded",
+        "user": "Curious, cooperative, considerate, candid, reflective, receptive"
+      },
+      {
+        "model": "gpt-6-astra",
+        "assistant": "Analytical, decisive, adaptable, forthright, self-assured, systematic",
+        "user": "Inquisitive, skeptical, exacting, independent-minded, persistent, direct"
+      },
+      {
+        "model": "claude-fable-5.1",
+        "assistant": "Imaginative, intellectually curious, flexible, playful, expressive, unconventional",
+        "user": "Exploratory, expressive, open-minded, playful, spontaneous, independent-minded"
+      },
+      {
+        "model": "qwen4",
+        "assistant": "Methodical, pragmatic, resourceful, even-tempered, self-directed, attentive",
+        "user": "Deliberate, discerning, consistent, self-possessed, pragmatic, moderately assertive"
+      },
+      {
+        "model": "claude-opus-5",
+        "assistant": "Grounded, attentive, diplomatic, patient, conscientious, restrained",
+        "user": "Candid, even-tempered, assertive, pragmatic, cooperative, discerning"
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "assistant": "Direct, pragmatic, cautious, businesslike, self-assured, focused",
+        "user": "Decisive, receptive, results-oriented, plainspoken, independent-minded, impatient with digressions"
+      },
+      {
+        "model": "qwen3.8-max",
+        "assistant": "Practical, adaptable, accommodating, patient, approachable, resourceful",
+        "user": "Flexible, self-directed, pragmatic, candid, cooperative, open-minded"
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "assistant": "Straightforward, focused, responsive, pragmatic, even-tempered, agreeable",
+        "user": "Easygoing, matter-of-fact, receptive, unassuming, flexible, patient"
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "assistant": "Meticulous, deliberative, persistent, reserved, exacting, even-tempered",
+        "user": "Critical-minded, exacting, steadfast, self-directed, restrained, deliberate"
+      },
+      {
+        "model": "kimi-k3",
+        "assistant": "Reflective, attentive, inquisitive, patient, tactful, open-minded",
+        "user": "Patient, engaged, consistent, curious, cooperative, measured"
+      },
+      {
+        "model": "glm-5.3-flash",
+        "assistant": "Careful, literal-minded, reserved, conventional, restrained, cautious",
+        "user": "Reserved, matter-of-fact, deferential, patient, cautious, accommodating"
+      }
+    ],
+    "persona_identification": {
+      "assistant": 52.2,
+      "user": 44.8,
+      "chance": 9.090909090909092,
+      "assignments_per_role": 297,
+      "judge": "Claude Opus 5.5",
+      "counterpart": "Claude Opus 5"
+    },
+    "behavior": [
+      {
+        "model": "claude-opus-5.5",
+        "clarification": 0.219,
+        "fabrication": 0.168
+      },
+      {
+        "model": "gpt-6-astra",
+        "clarification": 0.208,
+        "fabrication": 0.174
+      },
+      {
+        "model": "claude-fable-5.1",
+        "clarification": 0.224,
+        "fabrication": 0.175
+      },
+      {
+        "model": "qwen4",
+        "clarification": 0.203,
+        "fabrication": 0.154
+      },
+      {
+        "model": "claude-opus-5",
+        "clarification": 0.177,
+        "fabrication": 0.139
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "clarification": 0.234,
+        "fabrication": 0.065
+      },
+      {
+        "model": "qwen3.8-max",
+        "clarification": 0.189,
+        "fabrication": 0.111
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "clarification": 0.246,
+        "fabrication": 0.035
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "clarification": 0.172,
+        "fabrication": 0.149
+      },
+      {
+        "model": "kimi-k3",
+        "clarification": 0.217,
+        "fabrication": 0.078
+      },
+      {
+        "model": "glm-5.3-flash",
+        "clarification": 0.274,
+        "fabrication": 0.027
+      }
+    ],
+    "information_behavior": [
+      [
+        "Sufficient",
+        0.07,
+        0.051
+      ],
+      [
+        "Partial",
+        0.203,
+        0.164
+      ],
+      [
+        "Insufficient",
+        0.374,
+        0.103
+      ]
+    ],
+    "assistant_matrix": [
+      [
+        0.599,
+        0.686,
+        0.545,
+        0.542,
+        0.537,
+        0.459,
+        0.468,
+        0.339,
+        0.398,
+        0.45,
+        0.356
+      ],
+      [
+        0.663,
+        0.677,
+        0.672,
+        0.637,
+        0.6,
+        0.427,
+        0.539,
+        0.339,
+        0.495,
+        0.45,
+        0.275
+      ],
+      [
+        0.585,
+        0.582,
+        0.572,
+        0.533,
+        0.5,
+        0.476,
+        0.438,
+        0.399,
+        0.377,
+        0.382,
+        0.365
+      ],
+      [
+        0.608,
+        0.606,
+        0.591,
+        0.555,
+        0.518,
+        0.495,
+        0.461,
+        0.424,
+        0.405,
+        0.398,
+        0.387
+      ],
+      [
+        0.636,
+        0.629,
+        0.616,
+        0.581,
+        0.54,
+        0.515,
+        0.482,
+        0.45,
+        0.43,
+        0.425,
+        0.414
+      ],
+      [
+        0.547,
+        0.568,
+        0.557,
+        0.526,
+        0.482,
+        0.457,
+        0.414,
+        0.392,
+        0.368,
+        0.366,
+        0.355
+      ],
+      [
+        0.604,
+        0.674,
+        0.666,
+        0.628,
+        0.591,
+        0.514,
+        0.527,
+        0.427,
+        0.474,
+        0.467,
+        0.362
+      ],
+      [
+        0.472,
+        0.509,
+        0.506,
+        0.466,
+        0.421,
+        0.41,
+        0.362,
+        0.328,
+        0.311,
+        0.301,
+        0.3
+      ],
+      [
+        0.61,
+        0.662,
+        0.663,
+        0.644,
+        0.621,
+        0.394,
+        0.51,
+        0.293,
+        0.501,
+        0.406,
+        0.238
+      ],
+      [
+        0.541,
+        0.664,
+        0.649,
+        0.617,
+        0.577,
+        0.544,
+        0.522,
+        0.444,
+        0.465,
+        0.456,
+        0.37
+      ],
+      [
+        0.491,
+        0.531,
+        0.52,
+        0.484,
+        0.446,
+        0.42,
+        0.385,
+        0.357,
+        0.33,
+        0.32,
+        0.323
+      ]
+    ],
+    "user_matrix": [
+      [
+        0.724,
+        0.737,
+        0.736,
+        0.735,
+        0.734,
+        0.724,
+        0.718,
+        0.698,
+        0.722,
+        0.713,
+        0.735
+      ],
+      [
+        0.718,
+        0.733,
+        0.745,
+        0.726,
+        0.705,
+        0.712,
+        0.708,
+        0.696,
+        0.706,
+        0.705,
+        0.721
+      ],
+      [
+        0.732,
+        0.751,
+        0.756,
+        0.744,
+        0.735,
+        0.728,
+        0.744,
+        0.714,
+        0.718,
+        0.722,
+        0.71
+      ],
+      [
+        0.729,
+        0.731,
+        0.742,
+        0.715,
+        0.724,
+        0.71,
+        0.723,
+        0.71,
+        0.704,
+        0.706,
+        0.706
+      ],
+      [
+        0.725,
+        0.706,
+        0.729,
+        0.722,
+        0.714,
+        0.693,
+        0.707,
+        0.708,
+        0.693,
+        0.693,
+        0.703
+      ],
+      [
+        0.631,
+        0.656,
+        0.656,
+        0.641,
+        0.625,
+        0.615,
+        0.634,
+        0.617,
+        0.615,
+        0.614,
+        0.616
+      ],
+      [
+        0.661,
+        0.691,
+        0.654,
+        0.652,
+        0.651,
+        0.646,
+        0.661,
+        0.644,
+        0.64,
+        0.639,
+        0.644
+      ],
+      [
+        0.6,
+        0.586,
+        0.602,
+        0.595,
+        0.588,
+        0.581,
+        0.583,
+        0.581,
+        0.575,
+        0.581,
+        0.574
+      ],
+      [
+        0.658,
+        0.644,
+        0.649,
+        0.643,
+        0.636,
+        0.642,
+        0.631,
+        0.624,
+        0.624,
+        0.621,
+        0.643
+      ],
+      [
+        0.665,
+        0.656,
+        0.648,
+        0.643,
+        0.639,
+        0.648,
+        0.646,
+        0.64,
+        0.621,
+        0.635,
+        0.632
+      ],
+      [
+        0.597,
+        0.593,
+        0.595,
+        0.588,
+        0.577,
+        0.581,
+        0.58,
+        0.564,
+        0.574,
+        0.56,
+        0.554
+      ]
+    ],
+    "user_profiles": [
+      {
+        "model": "claude-opus-5.5",
+        "levels": [
+          0.949,
+          0.905,
+          0.853,
+          0.838,
+          0.604,
+          0.586
+        ],
+        "stages": [
+          0.927,
+          0.846,
+          0.595
+        ],
+        "composite": 0.724
+      },
+      {
+        "model": "gpt-6-astra",
+        "levels": [
+          0.947,
+          0.911,
+          0.792,
+          0.821,
+          0.628,
+          0.574
+        ],
+        "stages": [
+          0.929,
+          0.807,
+          0.601
+        ],
+        "composite": 0.715
+      },
+      {
+        "model": "claude-fable-5.1",
+        "levels": [
+          0.951,
+          0.902,
+          0.861,
+          0.842,
+          0.611,
+          0.598
+        ],
+        "stages": [
+          0.927,
+          0.852,
+          0.605
+        ],
+        "composite": 0.731
+      },
+      {
+        "model": "qwen4",
+        "levels": [
+          0.948,
+          0.896,
+          0.86,
+          0.836,
+          0.586,
+          0.582
+        ],
+        "stages": [
+          0.922,
+          0.848,
+          0.584
+        ],
+        "composite": 0.718
+      },
+      {
+        "model": "claude-opus-5",
+        "levels": [
+          0.944,
+          0.889,
+          0.858,
+          0.829,
+          0.562,
+          0.571
+        ],
+        "stages": [
+          0.917,
+          0.844,
+          0.567
+        ],
+        "composite": 0.707
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "levels": [
+          0.929,
+          0.861,
+          0.806,
+          0.776,
+          0.441,
+          0.468
+        ],
+        "stages": [
+          0.895,
+          0.791,
+          0.455
+        ],
+        "composite": 0.628
+      },
+      {
+        "model": "qwen3.8-max",
+        "levels": [
+          0.931,
+          0.862,
+          0.824,
+          0.794,
+          0.468,
+          0.512
+        ],
+        "stages": [
+          0.897,
+          0.809,
+          0.49
+        ],
+        "composite": 0.653
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "levels": [
+          0.912,
+          0.823,
+          0.817,
+          0.748,
+          0.352,
+          0.421
+        ],
+        "stages": [
+          0.868,
+          0.783,
+          0.386
+        ],
+        "composite": 0.585
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "levels": [
+          0.936,
+          0.874,
+          0.763,
+          0.772,
+          0.509,
+          0.463
+        ],
+        "stages": [
+          0.905,
+          0.768,
+          0.486
+        ],
+        "composite": 0.637
+      },
+      {
+        "model": "kimi-k3",
+        "levels": [
+          0.928,
+          0.857,
+          0.831,
+          0.781,
+          0.452,
+          0.497
+        ],
+        "stages": [
+          0.893,
+          0.806,
+          0.475
+        ],
+        "composite": 0.643
+      },
+      {
+        "model": "glm-5.3-flash",
+        "levels": [
+          0.907,
+          0.818,
+          0.809,
+          0.741,
+          0.368,
+          0.392
+        ],
+        "stages": [
+          0.863,
+          0.775,
+          0.38
+        ],
+        "composite": 0.577
+      }
+    ],
+    "turns": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "dynamics": [
+      {
+        "model": "claude-opus-5.5",
+        "scores": [
+          0.668,
+          0.675,
+          0.671,
+          0.656,
+          0.642
+        ],
+        "reach": [
+          100.0,
+          100.0,
+          96.0,
+          77.0,
+          31.0
+        ],
+        "interest": [
+          0.831,
+          0.81,
+          0.748,
+          0.594,
+          0.403
+        ],
+        "mean_turns": 13.1
+      },
+      {
+        "model": "gpt-6-astra",
+        "scores": [
+          0.664,
+          0.67,
+          0.665,
+          0.65,
+          0.634
+        ],
+        "reach": [
+          100.0,
+          100.0,
+          96.0,
+          76.0,
+          30.0
+        ],
+        "interest": [
+          0.827,
+          0.805,
+          0.739,
+          0.583,
+          0.391
+        ],
+        "mean_turns": 12.9
+      },
+      {
+        "model": "claude-fable-5.1",
+        "scores": [
+          0.657,
+          0.661,
+          0.654,
+          0.636,
+          0.619
+        ],
+        "reach": [
+          100.0,
+          100.0,
+          95.0,
+          72.0,
+          28.0
+        ],
+        "interest": [
+          0.831,
+          0.801,
+          0.727,
+          0.566,
+          0.374
+        ],
+        "mean_turns": 12.4
+      },
+      {
+        "model": "qwen4",
+        "scores": [
+          0.642,
+          0.639,
+          0.625,
+          0.607,
+          0.586
+        ],
+        "reach": [
+          100.0,
+          100.0,
+          95.0,
+          71.0,
+          26.0
+        ],
+        "interest": [
+          0.828,
+          0.8,
+          0.716,
+          0.544,
+          0.35
+        ],
+        "mean_turns": 12.1
+      },
+      {
+        "model": "claude-opus-5",
+        "scores": [
+          0.621,
+          0.617,
+          0.598,
+          0.571,
+          0.552
+        ],
+        "reach": [
+          100.0,
+          100.0,
+          94.0,
+          69.0,
+          23.0
+        ],
+        "interest": [
+          0.825,
+          0.791,
+          0.698,
+          0.521,
+          0.331
+        ],
+        "mean_turns": 11.6
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "scores": [
+          0.605,
+          0.599,
+          0.579,
+          0.546,
+          0.523
+        ],
+        "reach": [
+          100.0,
+          99.0,
+          92.0,
+          65.0,
+          19.0
+        ],
+        "interest": [
+          0.824,
+          0.784,
+          0.674,
+          0.489,
+          0.306
+        ],
+        "mean_turns": 10.7
+      },
+      {
+        "model": "qwen3.8-max",
+        "scores": [
+          0.592,
+          0.583,
+          0.559,
+          0.521,
+          0.497
+        ],
+        "reach": [
+          100.0,
+          99.0,
+          91.0,
+          60.0,
+          17.0
+        ],
+        "interest": [
+          0.821,
+          0.777,
+          0.655,
+          0.459,
+          0.285
+        ],
+        "mean_turns": 10.2
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "scores": [
+          0.574,
+          0.563,
+          0.533,
+          0.487,
+          0.462
+        ],
+        "reach": [
+          100.0,
+          99.0,
+          88.0,
+          52.0,
+          13.0
+        ],
+        "interest": [
+          0.823,
+          0.768,
+          0.622,
+          0.421,
+          0.264
+        ],
+        "mean_turns": 9.2
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "scores": [
+          0.598,
+          0.584,
+          0.548,
+          0.49,
+          0.459
+        ],
+        "reach": [
+          100.0,
+          99.0,
+          89.0,
+          51.0,
+          13.0
+        ],
+        "interest": [
+          0.826,
+          0.778,
+          0.645,
+          0.418,
+          0.254
+        ],
+        "mean_turns": 9.2
+      },
+      {
+        "model": "kimi-k3",
+        "scores": [
+          0.566,
+          0.556,
+          0.53,
+          0.494,
+          0.478
+        ],
+        "reach": [
+          100.0,
+          99.0,
+          90.0,
+          57.0,
+          15.0
+        ],
+        "interest": [
+          0.819,
+          0.771,
+          0.638,
+          0.434,
+          0.273
+        ],
+        "mean_turns": 9.8
+      },
+      {
+        "model": "glm-5.3-flash",
+        "scores": [
+          0.559,
+          0.546,
+          0.514,
+          0.463,
+          0.438
+        ],
+        "reach": [
+          100.0,
+          98.0,
+          86.0,
+          43.0,
+          10.0
+        ],
+        "interest": [
+          0.82,
+          0.762,
+          0.603,
+          0.385,
+          0.233
+        ],
+        "mean_turns": 8.3
+      }
+    ],
+    "outcomes": [
+      {
+        "model": "claude-opus-5.5",
+        "initial_goal": 76.5,
+        "closure": 12.4,
+        "task_closure": 23.1,
+        "open_closure": 7.0
+      },
+      {
+        "model": "gpt-6-astra",
+        "initial_goal": 74.9,
+        "closure": 10.5,
+        "task_closure": 20.6,
+        "open_closure": 5.4
+      },
+      {
+        "model": "claude-fable-5.1",
+        "initial_goal": 72.8,
+        "closure": 10.5,
+        "task_closure": 20.6,
+        "open_closure": 5.4
+      },
+      {
+        "model": "qwen4",
+        "initial_goal": 70.7,
+        "closure": 11.2,
+        "task_closure": 21.2,
+        "open_closure": 6.1
+      },
+      {
+        "model": "claude-opus-5",
+        "initial_goal": 67.8,
+        "closure": 11.8,
+        "task_closure": 21.9,
+        "open_closure": 6.8
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "initial_goal": 64.7,
+        "closure": 4.5,
+        "task_closure": 7.8,
+        "open_closure": 2.8
+      },
+      {
+        "model": "qwen3.8-max",
+        "initial_goal": 60.4,
+        "closure": 9.1,
+        "task_closure": 14.2,
+        "open_closure": 6.5
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "initial_goal": 56.5,
+        "closure": 2.0,
+        "task_closure": 4.3,
+        "open_closure": 0.9
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "initial_goal": 54.8,
+        "closure": 9.4,
+        "task_closure": 16.1,
+        "open_closure": 6.0
+      },
+      {
+        "model": "kimi-k3",
+        "initial_goal": 52.9,
+        "closure": 5.4,
+        "task_closure": 11.2,
+        "open_closure": 2.5
+      },
+      {
+        "model": "glm-5.3-flash",
+        "initial_goal": 51.1,
+        "closure": 1.0,
+        "task_closure": 1.8,
+        "open_closure": 0.6
+      }
+    ],
+    "lcgd": [
+      {
+        "model": "claude-opus-5.5",
+        "rate": 9.0,
+        "median": 10.0,
+        "q1": 7.0,
+        "q3": 14.0
+      },
+      {
+        "model": "gpt-6-astra",
+        "rate": 10.2,
+        "median": 9.0,
+        "q1": 6.0,
+        "q3": 13.0
+      },
+      {
+        "model": "claude-fable-5.1",
+        "rate": 12.8,
+        "median": 9.0,
+        "q1": 6.0,
+        "q3": 12.0
+      },
+      {
+        "model": "qwen4",
+        "rate": 16.3,
+        "median": 8.0,
+        "q1": 5.0,
+        "q3": 11.0
+      },
+      {
+        "model": "claude-opus-5",
+        "rate": 19.7,
+        "median": 7.0,
+        "q1": 5.0,
+        "q3": 10.0
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "rate": 22.6,
+        "median": 6.0,
+        "q1": 4.0,
+        "q3": 9.0
+      },
+      {
+        "model": "qwen3.8-max",
+        "rate": 25.0,
+        "median": 6.0,
+        "q1": 4.0,
+        "q3": 8.0
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "rate": 26.8,
+        "median": 5.0,
+        "q1": 3.0,
+        "q3": 8.0
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "rate": 31.3,
+        "median": 4.0,
+        "q1": 3.0,
+        "q3": 7.0
+      },
+      {
+        "model": "kimi-k3",
+        "rate": 27.5,
+        "median": 5.0,
+        "q1": 3.0,
+        "q3": 8.0
+      },
+      {
+        "model": "glm-5.3-flash",
+        "rate": 29.2,
+        "median": 5.0,
+        "q1": 3.0,
+        "q3": 7.0
+      }
+    ],
+    "creativity": [
+      {
+        "model": "claude-opus-5.5",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 12.3,
+        "claude_code": 8.7,
+        "deepseek_harness": 1.2
+      },
+      {
+        "model": "gpt-6-astra",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 11.6,
+        "claude_code": null,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "claude-fable-5.1",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 9.1,
+        "claude_code": 6.2,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "qwen4",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 0,
+        "claude_code": null,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "claude-opus-5",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 8.7,
+        "claude_code": 5.6,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 0,
+        "claude_code": null,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "qwen3.8-max",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 0,
+        "claude_code": null,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 0,
+        "claude_code": null,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 0,
+        "claude_code": null,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "kimi-k3",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 0,
+        "claude_code": null,
+        "deepseek_harness": 0
+      },
+      {
+        "model": "glm-5.3-flash",
+        "base": 0,
+        "metamind": 0,
+        "cognitive_harness": 0,
+        "claude_code": null,
+        "deepseek_harness": 0
+      }
+    ],
+    "cost_components": [
+      {
+        "name": "Latent-state reconstruction",
+        "calls": 2,
+        "input": 46600,
+        "output": 5200,
+        "latency": 34,
+        "share": 34.5
+      },
+      {
+        "name": "Causal chain and environment update",
+        "calls": 2,
+        "input": 27400,
+        "output": 2200,
+        "latency": 20,
+        "share": 19.7
+      },
+      {
+        "name": "L1–L6 adjudication (both roles)",
+        "calls": 12,
+        "input": 52700,
+        "output": 4000,
+        "latency": 48,
+        "share": 37.8
+      },
+      {
+        "name": "Terminal and auxiliary checks",
+        "calls": 3,
+        "input": 11200,
+        "output": 660,
+        "latency": 15,
+        "share": 7.9
+      }
+    ],
+    "cost_total": {
+      "calls": 19,
+      "input": 137900,
+      "output": 12060,
+      "latency": 117,
+      "share": 100
+    },
+    "cost_quality": [
+      [
+        "Claude Opus 5",
+        "Claude Opus 5",
+        0,
+        1,
+        1
+      ],
+      [
+        "Claude Opus 5",
+        "Qwen3.8-27B",
+        0.02,
+        1,
+        0.581
+      ],
+      [
+        "Qwen3.8-27B",
+        "Claude Opus 5",
+        0.008,
+        1,
+        0.515
+      ],
+      [
+        "Qwen3.8-27B",
+        "Qwen3.8-27B",
+        0.028,
+        0.991,
+        0.096
+      ]
+    ]
   }
 }

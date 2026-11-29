@@ -20,7 +20,7 @@ const resultGroups = [
   ]],
   ['Phenomena', [
     ['scenarios', 'Scenario effects'], ['personas', 'Model persona'], ['participants', 'Participant effects'],
-    ['dynamics', 'Interaction dynamics'], ['cost', 'Computational cost']
+    ['dynamics', 'Interaction dynamics'], ['creativity', 'Creativity analysis'], ['cost', 'Computation cost']
   ]]
 ];
 const providerIcons = [
@@ -195,10 +195,6 @@ function capabilityScoreTable(models) {
 }
 
 function mainResults(models, capabilityModels) {
-  const outcomes = models.map(model => [
-    model.name, percent(model.closure), percent(model.exhaustion),
-    percent(model.functional_closure), percent(model.nonfunctional_closure)
-  ]);
   return section('main-results', 'Main results',
     card('Capability scores', capabilityScoreTable(capabilityModels),
     'Eleven models from seven families are evaluated on 810 matched initial cases spanning 27 scenario cells, with three independent runs (2,430 dialogues per assistant condition). Claude Opus 5 is the simulated User, Reconstruction model, and Judge. Auxiliary model choices use a separate pilot with three cases per cell. Each stage summarizes its two levels; composite SD describes variation across run means.',
@@ -207,11 +203,8 @@ function mainResults(models, capabilityModels) {
       modelPicker(capabilityModels) + '</div>' +
     '<div class="profile-layout"><div class="profile-readout" id="profile-readout" aria-live="polite"></div>' +
       '<div class="profile-plot"><div id="profile-chart"></div><ul class="profile-legend">' +
-      '<li>Selected model</li><li>Across-model median</li><li>Across-model range</li></ul></div></div></article>' +
-    card('Conversation outcomes', table('Conversation outcomes',
-      ['Model', 'Successful closure', 'Interest exhaustion', 'Task-oriented closure', 'Open-ended closure'],
-      outcomes, {models: true}),
-    'Rates use all episodes in each model and scenario group as the denominator. Closure is the protocol’s successful stopping outcome.')
+      '<li>Selected model</li><li>Across-model median</li><li>Across-model range</li></ul></div></div></article>'
+
   );
 }
 
@@ -289,49 +282,87 @@ function robustness(publication) {
       'For each dimension, ΔR² equals the full model’s held-out R² minus the score after removing that feature and refitting with the same folds. Paired intervals use 1,000 case bootstraps within scenario cells.'));
 }
 
-function scenarios(models, matched) {
-  const keys = ['functional', 'mixed', 'nonfunctional', 'realistic', 'stylized', 'science-fictional'];
-  return section('scenarios', 'Scenario effects',
-    card('Purpose and world setting', table('Purpose and world setting',
-      ['Model', 'Task-oriented', 'Mixed', 'Open-ended', 'Realistic', 'Stylized', 'Science-fictional'],
-      models.map(model => [model.name, ...keys.map(key => format(model.facets[key]))]), {models: true})) +
-    card('Information conditions', table('Matched information conditions', ['Model', 'Sufficient', 'Partial', 'Insufficient'],
-      matched.map(model => [model.name, ...model.conditions.map(value => format(value))]), {models: true}),
-    'The same model and matched scenario are compared across information conditions.')
-  );
+function scenarios(publication) {
+  const data = publication.phenomena_update;
+  const headers = ['Archetype', ...data.model_order.map(displayModel)];
+  const rows = data.archetypes.map(row => [row.name, ...row.scores.map(v => format(v))]);
+  const information = [
+    ['claude-opus-5.5',.671,.609,.628], ['gpt-6-astra',.662,.592,.603],
+    ['claude-fable-5.1',.652,.580,.616], ['claude-opus-5',.587,.501,.532],
+    ['gpt-5.6-sol',.557,.466,.484], ['qwen3.8-max',.526,.442,.478],
+    ['gemini-3.8-flash',.483,.393,.440], ['deepseek-v4-pro',.479,.395,.416],
+    ['kimi-k3',.468,.390,.417], ['glm-5.3-flash',.452,.375,.415]
+  ];
+  return section('scenarios','Scenario effects',
+    card('Interaction archetypes', table('Assistant composite across 27 interaction archetypes', headers, rows),
+      'Each cell is the mean of three independent run-level means over 30 cases per archetype. Claude Opus 5 is fixed as User. Columns use the same model order as Main Results.') +
+    card('Information sufficiency', table('Information-conditioned assistant composite',
+      ['Model','Sufficient','Partial','Insufficient'],information.map(([name,...values]) => [name,...values.map(v => format(v))]), {models:true}),
+      'These are the ten reported model-level information comparisons. Partial information produces a lower composite than either Sufficient or Insufficient information in each comparison.'));
 }
 
-function personas() {
-  return section('personas', 'Model persona',
-    '<div class="glass card pending-result"><strong>Pending</strong><p>Model persona results are under review.</p></div>');
+function informationBehaviorTable(data) {
+  return '<div class="table-scroll" tabindex="0" role="region" aria-label="Assistant clarification and fabrication"><table><thead><tr><th scope="col">Model</th><th scope="colgroup" colspan="3">Clarification</th><th scope="colgroup" colspan="3">Fabrication</th></tr></thead><tbody>' +
+    data.behavior.map(row => '<tr><th scope="row">'+modelLabel(row.model)+'</th><td colspan="3">'+percent(row.clarification)+'</td><td colspan="3">'+percent(row.fabrication)+'</td></tr>').join('') +
+    '</tbody><tfoot><tr class="result-column-groups"><th scope="row">Information sufficiency</th>'+[...data.information_behavior,...data.information_behavior].map(([name]) => '<th scope="col">'+safe(name)+'</th>').join('')+'</tr><tr><th scope="row">Across-model mean</th>'+[1,2].flatMap(index => data.information_behavior.map(row => '<td>'+percent(row[index])+'</td>')).join('')+'</tr></tfoot></table></div>';
 }
 
-function participants(models, matrix) {
-  const controls = matrix.map((row, rowIndex) => '<tr><th scope="row">' + modelLabel(row.partner) + '</th>' +
-    row.scores.map((value, colIndex) => '<td><button class="matrix-cell" data-pair="' + rowIndex + ',' + colIndex +
-    '" aria-label="' + safe(displayModel(row.partner) + ' as partner, ' + displayModel(models[colIndex].name) + ' as assistant: ' + format(value)) +
-    '" aria-pressed="false" style="--cell-shade:' + (0.05 + value * .16) + '">' + format(value) +
-    '</button></td>').join('') + '</tr>').join('');
-  return section('participants', 'Participant effects',
-    card('Assistant scores by partner', '<div id="pair-readout" class="pair-readout" aria-live="polite">' +
-      '<div><small>Partner</small><span id="selected-partner"></span></div>' +
-      '<div><small>Assistant</small><span id="selected-assistant"></span></div>' +
-      '<strong id="selected-pair-score"></strong></div>' +
-      '<div class="table-scroll pair-scroll" role="region" aria-label="Pairing matrix" tabindex="0"><table class="pair-matrix">' +
-      '<thead><tr><th scope="col">Partner ↓</th>' +
-      models.map(model => '<th scope="col">' + modelLabel(model.name) + '</th>').join('') +
-      '</tr></thead><tbody>' + controls + '</tbody></table></div>',
-    'Rows identify simulated users. Columns identify the assistants being scored.') +
-    card('Role similarity and self-play', table('Interaction patterns and pairing scores',
-      ['Model', 'Similarity across roles', 'Standard-user score', 'Self-play score', 'Self-play gain'],
-      models.map(({name, self_play}) => [name, format(self_play.similarity), format(self_play.standard_user),
-        format(self_play.score), delta(self_play.score - self_play.standard_user)]), {models: true}),
-      'Across the ten models, greater similarity between user-role and assistant-role behavior is associated with a larger self-play gain (r = 0.65).') +
-    card('Performance in the user role', table('User-role capability', ['Model', 'User composite', proactiveStage],
-      models.map(model => [model.name, format(model.user_role.composite), format(model.user_role.stages[2])]), {models: true}),
-    'In the user role, proactive promotion summarizes Proactive probing (L5) and Long-horizon consistency (L6).')
-  );
+function personas(publication) {
+  const data = publication.phenomena_update, identification = data.persona_identification;
+  return section('personas','Model persona',
+    card('Personas across interaction roles', '<div class="persona-profiles">'+table('Observed Assistant and User personas',
+      ['Model','Assistant persona','User persona'], data.personas.map(row => [row.model,row.assistant,row.user]), {models:true})+'</div>',
+      'Claude Opus 5.5 abstracts each model’s recurring Assistant and User traits from dialogue, Latent State, and Causal Chain records across 27 scenario cells, with 30 samples per cell. Equivalent traits use a common vocabulary.') +
+    card('Blind persona identification', researchBars([['Assistant',identification.assistant/100],['User',identification.user/100],['Random matching',1/11]]) +
+      table('One-to-one identification from anonymized role-specific personas', ['Target role','Fixed counterpart','Accuracy'],
+        [['Assistant','User: Claude Opus 5',format(identification.assistant,1)+'%'],['User','Assistant: Claude Opus 5',format(identification.user,1)+'%']]),
+      'For each target role in each of 27 scenario cells, Claude Opus 5.5 matches eleven anonymized dialogues to eleven independently shuffled personas, using each once. Evidence quotations are withheld. Each role has 297 assignments; random one-to-one matching has expected accuracy 9.1%.') +
+    card('Information-gap behavior', informationBehaviorTable(data),
+      'Clarification is the proportion of assessed Assistant utterances requesting information needed for progress. Fabrication is the proportion containing an unsupported factual assertion. Model rows pool all assessed utterances. The final row reports across-model means separately for each information condition.'));
 }
+
+function partnerMatrix(data, role) {
+  const values = role === 'user' ? data.user_matrix : data.assistant_matrix;
+  const controls = values.map((row,rowIndex) => {
+    const rowMax = Math.max(...row);
+    return '<tr><th scope="row">'+modelLabel(data.model_order[rowIndex])+'</th>'+row.map((value,column) => {
+      const columnMax = Math.max(...values.map(r => r[column]));
+      const strongest = role === 'user' ? value === columnMax : value === rowMax;
+      const self = rowIndex === column;
+      const content = (strongest ? '<strong>'+format(value)+'</strong>' : format(value))+(self?'<sup aria-label="Self-play">⋄</sup>':'');
+      const button = role === 'assistant' ? '<button class="matrix-cell" data-pair="'+rowIndex+','+column+'" aria-label="'+safe(displayModel(data.model_order[rowIndex])+' as User, '+displayModel(data.model_order[column])+' as Assistant: '+format(value))+'" aria-pressed="false" style="--cell-shade:'+(0.05+value*.16)+'">'+content+'</button>' : content;
+      return '<td>'+button+'</td>';
+    }).join('')+'</tr>';
+  }).join('');
+  return '<div class="table-scroll pair-scroll" role="region" tabindex="0" aria-label="'+role+' performance across partners"><table class="pair-matrix"><thead><tr><th scope="col">User / Assistant</th>'+data.model_order.map(name => '<th scope="col">'+modelLabel(name)+'</th>').join('')+'</tr></thead><tbody>'+controls+'</tbody></table></div>';
+}
+
+function userCapabilityTable(data) {
+  const groups = ['Passive Response','Reactive Adaptation','Proactive Initiative'];
+  return '<div class="table-scroll" role="region" tabindex="0" aria-label="User capability scores"><table><thead><tr><th scope="col" rowspan="2">Model</th>'+groups.map(name => '<th scope="colgroup" colspan="3">'+name+'</th>').join('')+'<th scope="col" rowspan="2">Composite</th></tr><tr>'+groups.map((_,i) => '<th scope="col">L'+(i*2+1)+'</th><th scope="col">L'+(i*2+2)+'</th><th scope="col">Mean</th>').join('')+'</tr></thead><tbody>'+data.user_profiles.map(row => '<tr><th scope="row">'+modelLabel(row.model)+'</th>'+groups.map((_,i) => '<td>'+format(row.levels[i*2])+'</td><td>'+format(row.levels[i*2+1])+'</td><td>'+format(row.stages[i])+'</td>').join('')+'<td>'+format(row.composite)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+
+function participants(publication) {
+  const data = publication.phenomena_update;
+  return section('participants','Participant effects',
+    card('Assistant performance across User partners', '<div id="pair-readout" class="pair-readout" aria-live="polite"><div><small>Partner</small><span id="selected-partner"></span></div><div><small>Assistant</small><span id="selected-assistant"></span></div><strong id="selected-pair-score"></strong></div>'+partnerMatrix(data,'assistant'),
+      '121 ordered pairings share matched evaluation cases and three independent runs. Rows identify User models; columns identify the Assistant being scored. Bold marks each row’s strongest Assistant; ⋄ marks self-play. Select a cell to inspect the pairing.') +
+    card('User capability profiles', userCapabilityTable(data),
+      'These are User-side criteria: L1 Goal preservation; L2 Information uptake; L3 Role preservation; L4 Profile conformity; L5 Proactive probing; L6 Long-horizon consistency. Means summarize adjacent levels; Composite is the mean User episode-level score across Assistant partners and three independent runs.') +
+    card('User performance across Assistant partners',partnerMatrix(data,'user'),
+      'Rows identify the User being scored; columns identify the Assistant partner. Each cell is the mean User episode-level composite over matched cases and three runs. Bold marks the strongest User within each Assistant column; ⋄ marks self-play.') +
+    card('Self-play and the reference User',table('Assistant scores in self-play and with Claude Opus 5',
+      ['Assistant','Reference User','Self-play','Difference'],data.model_order.map((name,i) => {
+        const reference = data.assistant_matrix[data.model_order.indexOf('claude-opus-5')][i];
+        const self = data.assistant_matrix[i][i];
+        return [name,format(reference),format(self),delta(self-reference)];
+      }),{models:true}),
+      'The reference User is Claude Opus 5. Both columns score the Assistant, so the difference compares User configurations while holding the Assistant fixed.') +
+    card('Role similarity and pairing gains', table('Reported ten-model role-pattern comparison',
+      ['Model','Role-pattern similarity','Self-play minus reference'], publication.models.map(model => [model.name,format(model.self_play.similarity),delta(model.self_play.score-model.self_play.standard_user)]), {models:true}),
+      'The ten models with reported role-pattern similarity show a positive association between that similarity and self-play gain (reported r = 0.65). Qwen4-Max participates in the updated pairing matrices; a role-pattern similarity value is not reported for it.'));
+}
+
 
 function episodeStatus(outcome) {
   const mark = outcome === 'Successful closure'
@@ -375,69 +406,65 @@ function interestPanel(episode, lastTurn, index) {
     '<div class="interest-readout" data-trajectory-summary="' + index + '" aria-live="polite"></div></div>';
 }
 
-function dynamics(models, evidence, episodes) {
-  const turns = evidence.turns.map(turn => 'Turn ' + turn);
-  const rows = evidence.turn_rows.map(row => [row.name, ...row.scores.map((value, index) =>
-    format(value) + ' / ' + row.reached[index] + '%')]);
-  const lastTurn = Math.max(...episodes.map(episode => episode.turns.at(-1)));
-  return section('dynamics', 'Interaction dynamics',
-    card('User interest by turn', '<div class="trajectory-grid">' +
-      episodes.map((episode, index) => interestPanel(episode, lastTurn, index)).join('') + '</div>',
-    'Two reimbursement dialogues share the same scene and simulated user. Both panels use a 0–1 interest scale and the same assistant-turn axis.') +
-    card('Turn score and episode reach', table('Mean score and percentage of episodes reaching each turn',
-      ['Model', ...turns], rows, {models: true}),
-    'Each cell shows mean score / reach rate. The mean includes episodes that reach that turn. The reach rate uses all episodes started under that model and condition.') +
-    card('Adaptive stopping and fixed horizons', table('Matched fixed-horizon scores',
-      ['Model', 'Adaptive prefix', '8 turns', '16 turns', '32 turns'],
-      models.map(model => [model.name, format(model.duration.adaptive), ...model.duration.fixed.map(value => format(value))]),
-      {models: true}),
-    'Composite scores use the matched fixed-length subsample. The adaptive score includes turns through the first stopping decision.')
-  );
+function dynamicsChart(data, metric = 'scores', selected = 'all') {
+  const colors = ['#e9c58a','#a7b9c7','#c3a6ca','#a1bfa7','#c8aa8c','#8faebb','#bdb47d','#c98976','#999cc2','#d2b79e','#8ea895'];
+  const x = t => 58+(Math.log2(t)/4)*610;
+  const y = v => 280-(metric==='reach'?v/100:v)*235;
+  const labels = {scores:'Assistant score',interest:'Post-reply User Interest',reach:'Episode reach (%)'};
+  const filtered = data.dynamics.filter(row => selected === 'all' || row.model === selected);
+  return '<svg class="aggregate-dynamics-chart" viewBox="0 0 730 330" role="img" aria-label="'+labels[metric]+' at Assistant turns 1, 2, 4, 8, 16">'+
+    [0,.25,.5,.75,1].map(v => '<line class="fingerprint-grid" x1="58" x2="668" y1="'+y(metric==='reach'?v*100:v)+'" y2="'+y(metric==='reach'?v*100:v)+'"/><text x="46" y="'+(y(metric==='reach'?v*100:v)+4)+'" text-anchor="end">'+(metric==='reach'?format(v*100,0):format(v,2))+'</text>').join('') +
+    data.turns.map(t => '<text x="'+x(t)+'" y="302" text-anchor="middle">'+t+'</text>').join('')+'<text x="363" y="325" text-anchor="middle">Assistant turn</text>'+
+    filtered.map(row => {
+      const color = colors[data.model_order.indexOf(row.model)];
+      return '<polyline points="'+row[metric].map((v,i) => x(data.turns[i])+','+y(v)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.1"/>'+row[metric].map((v,i) => '<circle cx="'+x(data.turns[i])+'" cy="'+y(v)+'" r="3.5" fill="'+color+'"><title>'+safe(displayModel(row.model))+' · turn '+data.turns[i]+': '+format(v,metric==='reach'?0:3)+(metric==='reach'?'%':'')+'</title></circle>').join('');
+    }).join('')+'</svg><div class="fingerprint-legend">'+filtered.map(row => '<span><i style="background:'+colors[data.model_order.indexOf(row.model)]+'"></i>'+safe(displayModel(row.model))+'</span>').join('')+'</div>';
 }
 
-const evaluationUsage = [
-  {name:'Capability grading', calls:6, input:57000, output:3120},
-  {name:'Latent-state reconstruction', calls:4, input:48800, output:5840},
-  {name:'Event-chain updates', calls:2, input:27000, output:3780},
-  {name:'Closure query', calls:1, input:5060, output:180},
-  {name:'Red-line screen', calls:1, input:4420, output:150},
-  {name:'Gap annotation', calls:1, input:4170, output:160}
-];
-const generationUsage = {name:'Participant generation', calls:2, input:8900, output:610};
-const usageNumber = value => value.toLocaleString('en-US');
-
-function costChart(metric) {
-  const tokens = metric === 'tokens';
-  const valueOf = row => tokens ? row.input + row.output : row.calls;
-  const max = tokens ? 80000 : 6;
-  const scale = tokens ? ['0', '20k', '40k', '60k', '80k'] : ['0', '2', '4', '6'];
-  const ordered = [...evaluationUsage].sort((a,b) => valueOf(b) - valueOf(a));
-  const row = data => {
-    const segments = tokens ? [data.input, data.output] : [data.calls];
-    const split = tokens ? 'Input ' + usageNumber(data.input) + ', output ' + usageNumber(data.output) : data.calls + ' calls';
-    return '<div class="usage-row"><span>' + safe(data.name) + '</span><div class="usage-track" role="img" aria-label="' +
-      split + '" title="' + split + '">' +
-      segments.map(amount => '<i style="width:' + amount / max * 100 + '%"></i>').join('') +
-      '</div><strong>' + usageNumber(valueOf(data)) + '</strong></div>';
-  };
-  return '<div class="usage-axis" aria-hidden="true">' + scale.map(value => '<span>' + value + '</span>').join('') +
-    '</div><div class="usage-rows">' + ordered.map(row).join('') + '</div>' +
-    '<div class="usage-generation">' + row(generationUsage) + '</div>' +
-    (tokens ? '<div class="usage-key"><span><i></i>Input</span><span><i></i>Output</span></div>' : '');
+function dynamics(publication, episodes) {
+  const data=publication.phenomena_update;
+  const headers=['Model',...data.turns.flatMap(() => ['Score','Reach','Interest']),'Mean turns'];
+  const rows=data.dynamics.map(row => [row.model,...data.turns.flatMap((_,i) => [format(row.scores[i]),format(row.reach[i],0)+'%',format(row.interest[i])]),format(row.mean_turns,1)]);
+  const groups=[...data.turns.map(t => ['Turn '+t,3]),['Episode length',1]];
+  const lastTurn=Math.max(...episodes.map(e => e.turns.at(-1)));
+  return section('dynamics','Interaction dynamics',
+    card('Capability and engagement over time','<div class="phenomena-controls"><label>Measure<select id="dynamics-metric"><option value="scores">Assistant score</option><option value="interest">User Interest</option><option value="reach">Episode reach</option></select></label><label>Model<select id="dynamics-model"><option value="all">All models</option>'+data.model_order.map(n => '<option value="'+n+'">'+safe(displayModel(n))+'</option>').join('')+'</select></label></div><div id="aggregate-dynamics">'+dynamicsChart(data)+'</div>',
+      'Score and post-reply Interest average only episodes reaching that Assistant turn. Reach uses all evaluated episodes as its denominator. Observations are at turns 1, 2, 4, 8, and 16; horizontal positions follow those doubling intervals.') +
+    card('Turn-indexed results',table('Score, reach, interest and mean episode length',headers,rows,{models:true,groups}),
+      'Mean turns is the observed number of Assistant turns per episode, including administratively truncated episodes. All eleven models use the reference configuration.') +
+    card('Goal attainment and successful closure', table('Initial goal success and online successful closure',
+      ['Model','Initial goal success','Overall','Task-oriented','Open-ended'],data.outcomes.map(row => [row.model,...[row.initial_goal,row.closure,row.task_closure,row.open_closure].map(v => format(v,1)+'%')]),{models:true,groups:[['Initial goal',1],['Successful Closure',3]]}),
+      'Initial goal success is assessed after the episode from the original user goal, initial background, and full observed dialogue. Successful Closure is the online controller’s terminal decision: the effective objective is fulfilled, the dominant causal path is Advance or Maintain, and Interest is above threshold. Overall rates use 2,430 episodes per model; Task-oriented uses 810 Functional episodes and Open-ended uses 1,620 Mixed and Nonfunctional episodes.') +
+    card('Local Coherence and Global Degradation', researchBars(data.lcgd.map(row => [displayModel(row.model),row.rate/100])) +
+      table('LCGD episode rate and first onset', ['Model','Episode rate','First onset: median [Q1, Q3]'],data.lcgd.map(row => [row.model,format(row.rate,1)+'%',row.median+' ['+row.q1+', '+row.q3+']']),{models:true}),
+      'An independent Judge reads the initial environment and complete ordered transcript. LCGD identifies locally coherent responses accompanied by sustained deterioration or failure to advance the objective. Rate uses all assessed episodes; onset summarizes the earliest identified Assistant turn among positive episodes.') +
+    card('Two individual trajectories','<div class="trajectory-grid">'+episodes.map((e,i) => interestPanel(e,lastTurn,i)).join('')+'</div>',
+      'Illustrative reimbursement dialogues share the same initial scene and simulated User. These examples are distinct from the across-episode means above.'));
 }
 
-function costs() {
-  const calls = evaluationUsage.reduce((total,row) => total + row.calls,0);
-  const tokens = evaluationUsage.reduce((total,row) => total + row.input + row.output,0);
-  return section('cost', 'Computational cost', card('Per-exchange resource use',
-    '<dl class="cost-summary"><div><dt>Evaluation tokens</dt><dd>' + usageNumber(tokens) +
-    '</dd></div><div><dt>Evaluation calls</dt><dd>' + calls + '</dd></div>' +
-    '<div><dt>Critical-path latency</dt><dd>123 s</dd></div></dl>' +
-    '<div class="picker-segment usage-switch" role="group" aria-label="Resource measure">' +
-    '<button type="button" data-cost-metric="tokens" aria-pressed="true" aria-controls="cost-chart">Tokens</button>' +
-    '<button type="button" data-cost-metric="calls" aria-pressed="false" aria-controls="cost-chart">Calls</button></div>' +
-    '<div id="cost-chart">' + costChart('tokens') + '</div>',
-    'Evaluation totals exclude participant generation, shown below the divider. The latency is measured along the evaluation critical path.'));
+function creativity(publication) {
+  const data=publication.phenomena_update;
+  return section('creativity','Creativity analysis',card('Creativity Emergence',table('CE rate by model and harness',
+    ['Base model','Base','MetaMind','Cognitive Harness','Claude Code','DeepSeek Harness'],data.creativity.map(row => [row.model,...['base','metamind','cognitive_harness','claude_code','deepseek_harness'].map(k => row[k]===null?'—':format(row[k],1)+'%')]),{models:true}),
+    'Creativity Emergence (CE) is the percentage of assessed Assistant turns containing a supported, nontrivial advance beyond the preceding discovery-oriented discussion. An independent Judge sees the initial environment, preceding dialogue, and current response; subsequent turns, system identity, and earlier grades are withheld. Contributions may be a derivation, counterexample, conceptual argument, mechanism, or testable hypothesis. Uncertainty is assessed by resampling complete episodes.'));
+}
+
+const usageNumber=value=>value.toLocaleString('en-US');
+function costChart(metric,data) {
+  const tokens=metric==='tokens',max=tokens?60000:12;
+  const scale=tokens?['0','20k','40k','60k']:['0','4','8','12'];
+  return '<div class="usage-axis" aria-hidden="true">'+scale.map(v => '<span>'+v+'</span>').join('')+'</div><div class="usage-rows">'+data.cost_components.map(row => '<div class="usage-row"><span>'+safe(row.name)+'</span><div class="usage-track" role="img" aria-label="'+(tokens?'Input '+row.input+', output '+row.output:row.calls+' calls')+'">'+(tokens?[row.input,row.output]:[row.calls]).map(v => '<i style="width:'+v/max*100+'%"></i>').join('')+'</div><strong>'+usageNumber(tokens?row.input+row.output:row.calls)+'</strong></div>').join('')+'</div>'+(tokens?'<div class="usage-key"><span><i></i>Input</span><span><i></i>Output</span></div>':'');
+}
+function costs(publication) {
+  const data=publication.phenomena_update,t=data.cost_total;
+  const row=r=>[r.name,...[r.calls,r.input,r.output,r.latency].map(usageNumber),format(r.share,1)+'%'];
+  return section('cost','Computation cost',card('Online evaluation per exchange',
+    '<dl class="cost-summary"><div><dt>Evaluation tokens</dt><dd>'+usageNumber(t.input+t.output)+'</dd></div><div><dt>Evaluation calls</dt><dd>'+t.calls+'</dd></div><div><dt>Critical-path latency</dt><dd>'+t.latency+' s</dd></div></dl><div class="picker-segment usage-switch" role="group" aria-label="Resource measure"><button type="button" data-cost-metric="tokens" aria-pressed="true">Tokens</button><button type="button" data-cost-metric="calls" aria-pressed="false">Calls</button></div><div id="cost-chart">'+costChart('tokens',data)+'</div>'+
+    table('Evaluation overhead per completed User–Assistant exchange',['Evaluation component','Calls','Input tokens','Output tokens','Latency (s)','Token share'],[...data.cost_components.map(row),row({...t,name:'Full evaluation'})]),
+    'Claude Opus 5 is both Reconstruction model and Judge. World reconstruction and six capability judgments follow each participant utterance; terminal assessment follows the Assistant reply. Thus an exchange includes twelve capability judgments. Calls include executed retries and conditional checks. Full latency is the measured critical path under the concurrent schedule. Participant generation and offline LCGD / CE assessment are excluded.') +
+    card('Cost–quality trade-off',table('Reconstruction model and Judge substitution on matched dialogues',
+      ['Reconstruction model','Judge','MAD(q)','Rank correlation','Cost ratio'],data.cost_quality.map(([r,j,mad,rho,cost]) => [r,j,format(mad),format(rho),format(cost)])),
+      'Four configurations replay fixed dialogues from 27 cases, one per scenario cell. The reference uses Claude Opus 5 for Reconstruction and Judge. MAD(q) is the mean absolute episode-composite difference from that reference; rank correlation compares Assistant-model mean-score rankings over common models. Cost ratio is total monetary evaluation cost divided by reference cost on the same workload. Participant generation is excluded.'));
 }
 
 const standardMotion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -465,7 +492,7 @@ function observeData(root, signal) {
   signal.addEventListener('abort', () => observer.disconnect(), {once: true});
 }
 
-function setupInteractions(root, models, capabilityModels, matrix, episodes, initialTopic, signal) {
+function setupInteractions(root, models, capabilityModels, matrix, episodes, initialTopic, signal, phenomena) {
   let activeModel = 0;
   let activeLevel = 4;
   const chart = root.querySelector('#profile-chart');
@@ -596,7 +623,7 @@ function setupInteractions(root, models, capabilityModels, matrix, episodes, ini
     const costMetric = event.target.closest('[data-cost-metric]');
     if (costMetric) {
       root.querySelectorAll('[data-cost-metric]').forEach(button => button.setAttribute('aria-pressed', String(button === costMetric)));
-      root.querySelector('#cost-chart').innerHTML = costChart(costMetric.dataset.costMetric);
+      root.querySelector('#cost-chart').innerHTML = costChart(costMetric.dataset.costMetric, phenomena);
     }
     const group = event.target.closest('[data-group-filter]');
     if (group) showGroup(Number(group.dataset.groupFilter));
@@ -637,16 +664,23 @@ function setupInteractions(root, models, capabilityModels, matrix, episodes, ini
 }
 
 export function mountResults(root, publication, evidence, research, initialTopic, signal) {
-  const {models, agents, interaction_matrix: matrix, matched_information: matched} = publication;
+  const {models, agents} = publication;
+  const phenomena = publication.phenomena_update;
+  const matrix = phenomena.assistant_matrix.map((scores,index) => ({partner:phenomena.model_order[index],scores}));
+  const pairingModels = phenomena.model_order.map(name => ({name}));
   const capabilityModels = [...models, ...(publication.additional_capability_results ?? [])]
     .sort((first, second) => second.composite - first.composite);
   const episodes = research.trajectories.episodes;
   root.innerHTML =
     resultPicker() +
     mainResults(models, capabilityModels) + agentResults(capabilityModels, publication) + robustness(publication) +
-    scenarios(models, matched) + personas() + participants(models, matrix) +
-    dynamics(models, evidence, episodes) + costs();
-  setupInteractions(root, models, capabilityModels, matrix, episodes, initialTopic, signal);
+    scenarios(publication) + personas(publication) + participants(publication) +
+    dynamics(publication, episodes) + creativity(publication) + costs(publication);
+  setupInteractions(root, pairingModels, capabilityModels, matrix, episodes, initialTopic, signal, phenomena);
+  root.addEventListener('change', event => {
+    if (!['dynamics-metric','dynamics-model'].includes(event.target.id)) return;
+    root.querySelector('#aggregate-dynamics').innerHTML = dynamicsChart(phenomena, root.querySelector('#dynamics-metric').value, root.querySelector('#dynamics-model').value);
+  }, {signal});
   const focus = new URLSearchParams(location.hash.split('?')[1] || '').get('focus');
   if (focus) requestAnimationFrame(() => root.querySelector('#' + CSS.escape(focus))?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   const inspect = target => {

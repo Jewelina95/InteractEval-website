@@ -46,14 +46,14 @@ function creativityResults() {
     ['Claude Fable 5.1', 'claude.svg', '9.1%', '6.2%'],
     ['Claude Opus 5', 'claude.svg', '8.7%', '5.6%']
   ];
-  return `<table class="future-results">
-    <caption>Frontier Emergence rate by configuration</caption>
+  return `<div class="future-table-scroll"><table class="future-results">
+    <caption>Creativity Emergence rate by configuration</caption>
     <thead><tr><th scope="col">Model</th>
       <th scope="col"><span class="future-model-reference"><span class="future-model"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m10 2 7 4v8l-7 4-7-4V6Z M3 6l7 4 7-4 M10 10v8"/></svg>Cognitive Harness</span><sup><a href="https://worldeology.com/blog/cognitive-harness/" target="_blank" rel="noopener" aria-label="Reference 2, Cognitive Harness">[2]</a></sup></span></th>
       <th scope="col"><span class="future-model future-model--code"><img src="./assets/providers/claude.svg" alt="" width="17" height="17"/><span>Claude Code</span></span></th>
-      <th scope="col">Model alone</th></tr></thead>
-    <tbody>${rates.map(([name, icon, cognizer, code]) => `<tr><th scope="row"><span class="future-model"><img src="./assets/providers/${icon}" alt="" width="17" height="17"/>${name}</span></th><td>${cognizer}</td><td>${code}</td><td>0.0%</td></tr>`).join('')}</tbody>
-  </table>`;
+      <th scope="col">DeepSeek Harness</th><th scope="col">Model alone</th></tr></thead>
+    <tbody>${rates.map(([name, icon, cognizer, code]) => `<tr><th scope="row"><span class="future-model"><img src="./assets/providers/${icon}" alt="" width="17" height="17"/>${name}</span></th><td>${cognizer}</td><td>${code}</td><td>${name==='Claude Opus 5.5'?'1.2%':'0.0%'}</td><td>0.0%</td></tr>`).join('')}</tbody>
+  </table></div>`;
 }
 
 function futureDirectionGallery() {

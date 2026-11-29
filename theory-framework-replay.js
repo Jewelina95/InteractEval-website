@@ -160,15 +160,33 @@ window.interactNetTheory = (() => {
     const entryCue = story.querySelector('.theory-entry');
     story.classList.add('theory-ready');
     let movements = [];
+    let playback = 0;
+    const measurement = board.querySelector('.theory-synthesis-measurement');
     function play(withCurtain = false){
+      const currentPlayback = ++playback;
       movements.forEach(movement => movement.cancel());
-      story.classList.remove('theory-playing');
+      story.classList.remove('theory-playing', 'theory-derived');
+      measurement.inert = true;
+      measurement.setAttribute('aria-hidden', 'true');
       void board.offsetWidth;
       movements = animateLayers(board);
       story.classList.toggle('theory-entering', withCurtain);
       story.classList.add('theory-playing');
       replay.hidden = false;
+      requestAnimationFrame(() => {
+        const theoryAnimations = [...board.querySelectorAll('.theory-row')]
+          .flatMap(row => row.getAnimations().filter(animation => animation.animationName === 'theory-unroll'));
+        Promise.all(theoryAnimations.map(animation => animation.finished)).then(() => {
+          if (currentPlayback !== playback || !story.isConnected) return;
+          story.classList.add('theory-derived');
+        }).catch(() => {}); // A replay cancels the previous sequence.
+      });
     }
+    measurement.addEventListener('animationend', event => {
+      if (event.target !== measurement || event.animationName !== 'theory-measurement-in') return;
+      measurement.inert = false;
+      measurement.removeAttribute('aria-hidden');
+    });
     replay.addEventListener('click', () => {
       board.scrollIntoView({block:'start', behavior:'instant'});
       play();

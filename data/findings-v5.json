@@ -1374,7 +1374,7 @@
       "related_ids": [
         "F08"
       ],
-      "evidence_summary_en": "Passive execution versus unsupported factual additions: Spearman ρ = +0.77. Opus 5.5: 0.787 / 16.8%; Astra: 0.781 / 17.4%.",
+      "evidence_summary_en": "Across eleven models, passive-execution scores and fabrication rates have Spearman correlation +0.80. Qwen4-Max has passive execution 0.774 and fabrication rate 15.4%.",
       "review_status": "provisional",
       "website_order": 3,
       "published": true
@@ -1506,7 +1506,7 @@
       "related_ids": [
         "F16"
       ],
-      "evidence_summary_en": "Across ten models, the per-turn score range rises from 0.109 at turn 1 to 0.204 at turn 16.",
+      "evidence_summary_en": "Across eleven models, the per-turn score range rises from 0.109 at turn 1 to 0.204 at turn 16.",
       "copy_source": {
         "workbook": "research/InteractEval_Findings_Research_Taxonomy_v5.xlsx",
         "sheet": "02_34条逐句审校",
