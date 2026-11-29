@@ -198,8 +198,8 @@
     {
       "zh_title": "架构带来的增益，最集中在主动适应。",
       "en_title": "Architecture gains concentrate at the active end.",
-      "zh": "MetaMind、Cognizer、Claude Code 的平均增益都在主动阶段最大。Cognizer 的主动阶段增益为 +0.066，被动阶段为 +0.012；这提示需要看能力剖面，才能看清架构改善了哪里。",
-      "en": "MetaMind, Cognizer, and Claude Code all show their largest mean stage gain in active adaptation. Cognizer gains +0.066 there versus +0.012 in passive execution. The capability profile shows where an architecture makes a difference.",
+      "zh": "MetaMind、Cognitive Harness、Claude Code 的平均增益都在主动阶段最大。Cognitive Harness 的主动阶段增益为 +0.066，被动阶段为 +0.012；这提示需要看能力剖面，才能看清架构改善了哪里。",
+      "en": "MetaMind, Cognitive Harness, Claude Code, and DeepSeek Harness all show their largest mean stage gain in active adaptation. On the same three Claude bases, Cognitive Harness gains +0.046 in proactive promotion versus +0.010 in passive execution. The capability profile shows where an architecture makes a difference.",
       "source": {
         "table": 17,
         "page": 28

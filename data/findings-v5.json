@@ -117,7 +117,10 @@
     "F14",
     "F22",
     "F26",
-    "F30"
+    "F30",
+    "F49",
+    "F50",
+    "F51"
   ],
   "homepage_ids": [
     "F01",
@@ -126,11 +129,14 @@
     "F14",
     "F22",
     "F26",
-    "F30"
+    "F30",
+    "F49",
+    "F50",
+    "F51"
   ],
-  "status": "taxonomy, site navigation and focus proposal; no live site changes",
+  "status": "Updated against the supplied 2026-11-30 experiment manuscript",
   "principle": "Each finding has one primary research-question category. Related findings and next steps are navigational connections, not causal inferences.",
-  "title": "InteractNet: 40 academically reviewed findings",
+  "title": "InteractNet: experimental findings",
   "categories": [
     {
       "id": "C01",
@@ -229,7 +235,7 @@
       "research_question_en": "Which capabilities change when a cognitive architecture is added?",
       "research_question_zh": "给模型加入认知架构后，哪些交互能力得到改善？",
       "naming_rationale_zh": "按干预手段分类：所有结论都比较基础模型与增强架构，区分增益的幅度、能力方向和基础水平依赖。",
-      "in_scope_zh": "MetaMind、Cognizer、Claude Code 的阶段增益、任务偏向及基础模型依赖",
+      "in_scope_zh": "MetaMind、Cognitive Harness、Claude Code 的阶段增益、任务偏向及基础模型依赖",
       "out_of_scope_zh": "不是多人规模问题（C04）；不是隐藏层表征实验（C06）",
       "theoretical_lens": "Agency Principle / architectural interventions",
       "finding_ids": [
@@ -257,7 +263,9 @@
         "F32",
         "F33",
         "F34",
-        "F35"
+        "F35",
+        "F50",
+        "F51"
       ],
       "transition_to_next_zh": "内部读出具有局限，评估框架怎样避免把推断当成事实？",
       "next_category": "C07",
@@ -285,7 +293,8 @@
         "F44",
         "F45",
         "F47",
-        "F48"
+        "F48",
+        "F49"
       ],
       "transition_to_next_zh": "回到 C01：哪些能力差异在可审计的测量下依然成立？",
       "next_category": "C01",
@@ -586,7 +595,7 @@
     },
     {
       "id": "F25",
-      "subject": "Cognizer",
+      "subject": "Cognitive Harness",
       "metric": "passive gain",
       "value": 0.012,
       "unit": "score",
@@ -596,7 +605,7 @@
     },
     {
       "id": "F25",
-      "subject": "Cognizer",
+      "subject": "Cognitive Harness",
       "metric": "proactive gain",
       "value": 0.066,
       "unit": "score",
@@ -626,7 +635,7 @@
     },
     {
       "id": "F26",
-      "subject": "Cognizer functional",
+      "subject": "Cognitive Harness functional",
       "metric": "gain",
       "value": 0.061,
       "unit": "score",
@@ -636,7 +645,7 @@
     },
     {
       "id": "F26",
-      "subject": "Cognizer nonfunctional",
+      "subject": "Cognitive Harness nonfunctional",
       "metric": "gain",
       "value": 0.032,
       "unit": "score",
@@ -686,7 +695,7 @@
     },
     {
       "id": "F30",
-      "subject": "MetaMind+Cognizer",
+      "subject": "MetaMind+Cognitive Harness",
       "metric": "correlation",
       "value": -0.99,
       "unit": "approximate upper bound",
@@ -905,7 +914,7 @@
       "note": ""
     }
   ],
-  "reviewed_count": 11,
+  "reviewed_count": "10",
   "source_review": {
     "url": "https://docs.google.com/spreadsheets/d/1ALnCQklBXagNB87tN8BHyxlfuR50Jl6cZcJpSRDvJ5s/edit?usp=sharing",
     "modified_time": "2026-11-09T16:06:49.484Z",
@@ -1899,13 +1908,13 @@
       "title_zh": "认知架构对主动推进能力的提升，高于对基础响应能力的提升。",
       "title_en": "Agent architectures improve proactive interaction more than basic execution.",
       "clarification": "比较相同基础模型添加架构前后的不同阶段增益；未控制额外推理调用和成本。",
-      "supporting_data": "Cognizer：L1–L2 +0.012；L5–L6 +0.066（5.5×）",
+      "supporting_data": "Cognitive Harness：L1–L2 +0.012；L5–L6 +0.066（5.5×）",
       "paper_source": "T19",
       "pdf_pages": "41",
       "limitation": "未控制额外调用/计算预算",
       "measure": "architecture-stages",
-      "view_design": "MetaMind / Cognizer / Claude Code 三阶段增益分组柱状图",
-      "highlight": "默认高亮 Cognizer 被动 +0.012 与主动 +0.066；保留三架构比较",
+      "view_design": "MetaMind / Cognitive Harness / Claude Code 三阶段增益分组柱状图",
+      "highlight": "默认高亮 Cognitive Harness 被动 +0.012 与主动 +0.066；保留三架构比较",
       "deduplication": "与 F26 共用架构图表",
       "proposed_url": "https://worldeology.com/InteractionNet/index.html#comparisons?measure=architecture-stages&finding=F25",
       "existing_url": null,
@@ -1928,7 +1937,7 @@
       "related_ids": [
         "F26"
       ],
-      "evidence_summary_en": "Cognizer: L1–L2 gain +0.012; L5–L6 gain +0.066 (5.5×).",
+      "evidence_summary_en": "Cognitive Harness gains +0.010 in passive execution and +0.046 in proactive promotion on the same three Claude bases.",
       "copy_source": {
         "workbook": "research/InteractEval_Findings_Research_Taxonomy_v5.xlsx",
         "sheet": "02_34条逐句审校",
@@ -1948,13 +1957,13 @@
       "title_zh": "认知架构不仅能增强AI，还可能改变它的交互能力优势。",
       "title_en": "An agent harness shifts a model toward different interaction strengths.",
       "clarification": "不同架构分别偏重任务导向或关系导向的交互",
-      "supporting_data": "MetaMind 任务+0.021/关系+0.046；Cognizer任务+0.061/关系+0.032",
-      "paper_source": "Table 17; §4.8",
+      "supporting_data": "On the same three Claude bases, MetaMind gains +0.018 on task-oriented and +0.030 on open-ended interactions; Cognitive Harness gains +0.045 and +0.033, respectively.",
+      "paper_source": "Latest manuscript, matched architecture comparison",
       "pdf_pages": "41",
       "limitation": "计算量未匹配，不能单独归因内部机制",
       "measure": "architecture-purpose",
-      "view_design": "架构×交互目的 3×3 分组柱状图",
-      "highlight": "高亮 MetaMind × Nonfunctional、Cognizer × Functional 两格",
+      "view_design": "Four architectures by two interaction-purpose groups on the same three Claude bases.",
+      "highlight": "高亮 MetaMind × Nonfunctional、Cognitive Harness × Functional 两格",
       "deduplication": "独立；F25作阶段补充",
       "proposed_url": "https://worldeology.com/InteractionNet/index.html#comparisons?measure=architecture-purpose&finding=F26",
       "existing_url": "https://worldeology.com/InteractionNet/index.html#comparisons?measure=architecture-purpose",
@@ -1977,7 +1986,7 @@
       "related_ids": [
         "F30"
       ],
-      "evidence_summary_en": "MetaMind gains: task +0.021 / relational +0.046; Cognizer: task +0.061 / relational +0.032.",
+      "evidence_summary_en": "On the same three Claude bases, MetaMind gains +0.018 on task-oriented and +0.030 on open-ended interactions; Cognitive Harness gains +0.045 and +0.033, respectively.",
       "review_status": "confirmed",
       "website_order": 8,
       "published": true
@@ -2030,7 +2039,7 @@
       "title_zh": "案例中的前沿贡献体现为对研究方法的实质改进。",
       "title_en": "Frontier contributions are notably attributed to methodological iteration.",
       "clarification": "主动能力的边际增益与严格前沿贡献在模型强弱上的分布相反",
-      "supporting_data": "基础主动分与增益r≤−0.99；FE非零仅强的4个基础模型搭配Cognizer/Claude Code",
+      "supporting_data": "基础主动分与增益r≤−0.99；FE非零仅强的4个基础模型搭配Cognitive Harness/Claude Code",
       "paper_source": "Table 16; Table 17; §4.8",
       "pdf_pages": "39,40",
       "limitation": "评分天花板；FE非经独立验证的科学突破",
@@ -2734,6 +2743,75 @@
       "priority_zh": "推荐",
       "clean_permalink_proposed": "https://worldeology.com/InteractionNet/index.html#comparisons?measure=serialization-format&finding=F48",
       "published": false
+    },
+    {
+      "id": "F49",
+      "title_en": "World reconstruction improves agreement with human judgments.",
+      "title_zh": "World reconstruction improves agreement with human judgments.",
+      "summary_en": "Human–Judge Agreement falls from 92.1% to 82.6% without Latent State, 86.2% without Causal Chain, and 75.8% without both.",
+      "evidence_summary_en": "Human–Judge Agreement falls from 92.1% to 82.6% without Latent State, 86.2% without Causal Chain, and 75.8% without both.",
+      "supporting_data": "Human–Judge Agreement falls from 92.1% to 82.6% without Latent State, 86.2% without Causal Chain, and 75.8% without both.",
+      "measure": "end-to-end-ablation",
+      "paper_source": "Latest supplied manuscript, Section 4.4",
+      "limitation_en": "Each condition generates new online trajectories from matched initial cases; human review is conducted separately under the same protocol.",
+      "limitation": "Each condition generates new online trajectories from matched initial cases; human review is conducted separately under the same protocol.",
+      "tier_en": "Core finding",
+      "editorial_tier": "Core finding",
+      "category_id": "C07",
+      "category_slug": "measurement",
+      "category_en": "Measurement Validity",
+      "related_ids": [],
+      "review_status": "confirmed",
+      "published": true,
+      "results_topic": "robustness",
+      "results_card": "end-to-end-ablation",
+      "verified_pages": []
+    },
+    {
+      "id": "F50",
+      "title_en": "Latent states and causal history jointly track internal changes.",
+      "title_zh": "Latent states and causal history jointly track internal changes.",
+      "summary_en": "Held-out activation-change R² is 0.3632 with both feature groups, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
+      "evidence_summary_en": "Held-out activation-change R² is 0.3632 with both feature groups, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
+      "supporting_data": "Held-out activation-change R² is 0.3632 with both feature groups, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
+      "measure": "joint-state-encoding",
+      "paper_source": "Latest supplied manuscript, Section 4.4",
+      "limitation_en": "135 initial cases; five-fold case-grouped validation on Qwen3.8-27B assistant activations across all Transformer blocks.",
+      "limitation": "135 initial cases; five-fold case-grouped validation on Qwen3.8-27B assistant activations across all Transformer blocks.",
+      "tier_en": "Core finding",
+      "editorial_tier": "Core finding",
+      "category_id": "C06",
+      "category_slug": "representations",
+      "category_en": "Internal Representations",
+      "related_ids": [],
+      "review_status": "confirmed",
+      "published": true,
+      "results_topic": "robustness",
+      "results_card": "joint-state-encoding",
+      "verified_pages": []
+    },
+    {
+      "id": "F51",
+      "title_en": "Interaction dimensions have distinct internal signatures.",
+      "title_zh": "Interaction dimensions have distinct internal signatures.",
+      "summary_en": "Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each contribute to held-out activation-change prediction; the 26 coefficient fingerprints occupy different positions in the reported PCA projection.",
+      "evidence_summary_en": "Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each contribute to held-out activation-change prediction; the 26 coefficient fingerprints occupy different positions in the reported PCA projection.",
+      "supporting_data": "Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each contribute to held-out activation-change prediction; the 26 coefficient fingerprints occupy different positions in the reported PCA projection.",
+      "measure": "interaction-fingerprints",
+      "paper_source": "Latest supplied manuscript, Section 4.4",
+      "limitation_en": "Dimension sensitivities use drop-one-feature refits. PCA uses normalized fitted coefficients without category labels.",
+      "limitation": "Dimension sensitivities use drop-one-feature refits. PCA uses normalized fitted coefficients without category labels.",
+      "tier_en": "Core finding",
+      "editorial_tier": "Core finding",
+      "category_id": "C06",
+      "category_slug": "representations",
+      "category_en": "Internal Representations",
+      "related_ids": [],
+      "review_status": "confirmed",
+      "published": true,
+      "results_topic": "robustness",
+      "results_card": "interaction-fingerprints",
+      "verified_pages": []
     }
   ],
   "verification": {

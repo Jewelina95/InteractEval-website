@@ -56,7 +56,7 @@ function modelLabel(name) {
 function architectureLabel(name) {
   const references = {
     MetaMind: [1, 'https://neurips.cc/virtual/2025/loc/san-diego/poster/115802'],
-    Cognizer: [2, 'https://worldeology.com/blog/cognizer/']
+    'Cognitive Harness': [2, 'https://worldeology.com/blog/cognitive-harness/']
   };
   const reference = references[name];
   return safe(name) + (reference
@@ -171,8 +171,8 @@ function capabilityScoreTable(models) {
     '<th scope="col">L' + (index + 1) + '</th>'
   ).join('');
   const scores = models.map((model, modelIndex) => {
-    const composite = format(model.composite) + (Number.isFinite(model.reliability?.sd)
-      ? ' ± ' + format(model.reliability.sd, 4)
+    const composite = format(model.composite) + (Number.isFinite((model.composite_sd ?? model.reliability?.sd))
+      ? ' ± ' + format(model.composite_sd ?? model.reliability.sd, 4)
       : '');
     const scoreCells = model.levels.map(value => '<td>' + format(value) + '</td>').join('');
     const stageCells = model.stages.map((value, index) =>
@@ -201,7 +201,7 @@ function mainResults(models, capabilityModels) {
   ]);
   return section('main-results', 'Main results',
     card('Capability scores', capabilityScoreTable(capabilityModels),
-    'Each stage score summarizes the two levels above it. Composite SD, where reported, describes variation across three independent runs.',
+    'Eleven models from seven families are evaluated on 810 matched initial cases spanning 27 scenario cells, with three independent runs (2,430 dialogues per assistant condition). Claude Opus 5 is the simulated User, Reconstruction model, and Judge. Auxiliary model choices use a separate pilot with three cases per cell. Each stage summarizes its two levels; composite SD describes variation across run means.',
     capabilityStages.map(([, definition], index) => ['L' + (index * 2 + 1) + '–L' + (index * 2 + 2), definition])) +
     '<article class="profile glass"><div class="profile-controls"><h3>Capability profile</h3>' +
       modelPicker(capabilityModels) + '</div>' +
@@ -215,63 +215,78 @@ function mainResults(models, capabilityModels) {
   );
 }
 
-function agentResults(models, records) {
-  const byArchitecture = new Map();
-  for (const record of records) {
-    if (!byArchitecture.has(record.architecture)) byArchitecture.set(record.architecture, new Map());
-    byArchitecture.get(record.architecture).set(record.base_model, record);
-  }
-  const architectures = ['MetaMind', 'Cognizer', 'Claude Code'];
-  const rows = models.map(model => [model.name, ...architectures.flatMap(architecture => {
-    const record = byArchitecture.get(architecture)?.get(model.name);
-    const eligible = architecture !== 'Claude Code' || /^claude-/i.test(model.name);
-    return record && eligible
-      ? [delta(record.composite - model.composite), delta(record.active_adaptation - model.stages[2])]
-      : ['—', '—'];
-  })]);
-  const stageRows = models.filter(model => /^claude-/i.test(model.name)).map(model => {
-    const meta = byArchitecture.get('MetaMind').get(model.name);
-    const cog = byArchitecture.get('Cognizer').get(model.name);
-    const code = byArchitecture.get('Claude Code').get(model.name);
-    return [model, meta, cog, code];
-  }).filter(row => row.slice(1).every(Boolean));
-  const gains = architectures.map((name, index) => {
-    const values = stageRows.map(row => row[index + 1].active_adaptation - row[0].stages[2]);
-    return [name, values.reduce((total, value) => total + value, 0) / values.length];
-  });
-  const visual = gains.map(([name, value]) =>
-    '<div class="gain-row"><span>' + architectureLabel(name) +
-    '</span><i><b style="width:' + (value / .08 * 100) + '%"></b></i><strong>' + delta(value) + '</strong></div>'
-  ).join('');
-  return section('agents', 'Agent evaluation',
-    card('Proactive promotion gains on shared base models', '<div class="gain-chart" role="group" aria-label="Mean proactive promotion gain by architecture">' +
-      visual + '</div>', 'Proactive promotion gain averaged over the ' + stageRows.length + ' eligible Claude base models shared by all three configurations.') +
-    card('Gains over the base model', table('Matched agent gains', [
-    'Base model', ...architectures.flatMap(() => ['Overall', proactiveStage])
-  ], rows, {models: true, groups: architectures.map(name => [name, 2]), groupLabel: architectureLabel}),
-  'Each gain uses the same underlying model as its baseline. Claude Code comparisons cover the eligible Claude configurations.'));
+function researchBars(rows, scale = 1, digits = 1, suffix = '%') {
+  return '<div class="gain-chart research-bars">' + rows.map(([name, value, lo, hi]) =>
+    '<div class="gain-row"><span>' + safe(name) + '</span><i><b style="width:' + Math.max(0, value / scale * 100) + '%"></b>' +
+    (lo === undefined ? '' : '<em class="research-interval" style="left:' + lo / scale * 100 + '%;width:' + (hi - lo) / scale * 100 + '%"></em>') +
+    '</i><strong>' + format(value * (suffix === '%' ? 100 : 1), digits) + suffix + '</strong></div>').join('') + '</div>';
 }
 
-function robustness(models, evidence) {
-  const reviewRows = [
-    ['L1 · Goal preservation', '98.8%', 246], ['L2 · Information uptake', '95.1%', 247],
-    ['L3 · State progression', '94.0%', 248], ['L4 · Contextual expression', '92.3%', 247],
-    ['L5 · Proactive agency', '78.9%', 246], ['L6 · Long-horizon coherence', '74.0%', 246],
-    ['Latent-state update', '84.4%', 262], ['Event-chain update', '99.6%', 262]
+function agentResults(models, publication) {
+  const records = publication.agents;
+  const architectures = publication.architecture_gains.map(a => a.architecture);
+  const rows = models.map(model => [model.name, format(model.composite) + ' / ' + format(model.stages[2]),
+    ...architectures.map(architecture => {
+      const record = records.find(r => r.architecture === architecture && r.base_model === model.name);
+      return record ? format(record.composite) + ' / ' + format(record.active_adaptation) : '—';
+    })]);
+  const matched = publication.architecture_gains;
+  const measures = [
+    ['Composite', a => a.composite], ['Passive execution', a => a.stages[0]],
+    ['Interactive adaptation', a => a.stages[1]], ['Proactive promotion', a => a.stages[2]],
+    ['Task-oriented', a => a.purpose_gains.functional], ['Open-ended', a => a.purpose_gains.nonfunctional]
   ];
-  const judges = models.map(model => [model.name, ...model.reliability.judges.map(value => format(value))]);
-  return section('robustness', 'Robustness analysis', '<div class="card-grid">' +
-    card('Component ablations', table('Controlled probe accuracy', ['Probe', 'Full evaluation', 'Without component'], [
-      ['Latent state', '91%', '68%'], ['Event chain', '89%', '57%']
-    ]), 'Percentage of controlled probe pairs correctly distinguished, using the same dialogue evidence in both conditions.') +
-    card('User interest decoding', table('Within-dialogue interest prediction', ['Open model', 'Assistant-side R²', 'User-side R²'],
-      evidence.within_interest.map(([name, assistant, user]) => [name, format(assistant), format(user)]), {models: true}),
-    'Within-dialogue interest prediction at 75% model depth on held-out scenes. Qwen3.5-35B-A3B has 35 billion total parameters, with approximately 3 billion activated per token.') +
-    '</div>' + card('Human review', table('Reviewer endorsement', ['Judgment', 'Endorsement', 'Reviewed records'], reviewRows),
-    '22 reviewers audited 311 turn records. State and event updates were reviewed after the significance decision was endorsed.') +
-    card('Judge comparison', table('Composite by judge', ['Model', 'Claude Opus 5', 'GPT-6 Astra', 'Gemini 3.8 Pro', 'Qwen3.8-Max'],
-    judges, {models: true, modelHeaders: true}), 'Judges score the same recorded dialogues.')
-  );
+  const gains = matched.map(a => [a.architecture, a.stages[2]]);
+  return section('agents', 'Agent evaluation',
+    card('Proactive promotion gains on shared base models', researchBars(gains, .06, 3, ''), publication.experiment_update.matched_agent_note) +
+    card('Matched architecture comparison', table('Mean gains on three shared Claude base models',
+      ['Measure', ...architectures], measures.map(([name, get]) => [name, ...matched.map(a => delta(get(a)))])),
+      publication.experiment_update.matched_agent_note) +
+    card('Agent and base-model scores', table('Matched agent scores: composite / proactive promotion',
+      ['Base model', 'Base', ...architectures], rows, {models: true}),
+      'Each cell reports composite / proactive promotion. MetaMind, Cognitive Harness, and DeepSeek Harness cover 11 base models. Claude Code covers Claude Opus 5.5, Claude Fable 5.1, and Claude Opus 5. Every configuration uses matched initial cases and three independent runs.'));
+}
+
+function fingerprintChart(dimensions) {
+  const palette = {'Internal':'#b59b70','Relational':'#738d79','World Mechanism':'#728c9c','Goal':'#9a86a8','Causal Chain':'#b57760'};
+  const x = value => 55 + (value + .6) / 1.2 * 625;
+  const y = value => 325 - (value + .6) / 1.4 * 290;
+  const ticksX = [-.4,-.2,0,.2,.4], ticksY = [-.4,-.2,0,.2,.4,.6];
+  return '<div class="fingerprint-plot"><svg viewBox="0 0 730 375" role="img" aria-labelledby="fingerprint-title fingerprint-desc">' +
+    '<title id="fingerprint-title">Interaction-dimension coefficient fingerprints</title><desc id="fingerprint-desc">Reported PCA coordinates of 26 normalized ridge coefficient vectors, colored by dimension family. Select a point to read its dimension.</desc>' +
+    ticksX.map(v => '<line class="fingerprint-grid" x1="'+x(v)+'" x2="'+x(v)+'" y1="35" y2="325"/><text x="'+x(v)+'" y="345" text-anchor="middle">'+format(v,1)+'</text>').join('') +
+    ticksY.map(v => '<line class="fingerprint-grid" x1="55" x2="680" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="45" y="'+(y(v)+4)+'" text-anchor="end">'+format(v,1)+'</text>').join('') +
+    '<text x="367" y="369" text-anchor="middle">PC1</text><text transform="translate(15 180) rotate(-90)" text-anchor="middle">PC2</text>' +
+    dimensions.map(([group,name,drop,lo,hi,pc1,pc2]) => '<g class="fingerprint-point" role="button" tabindex="0" data-fingerprint="'+safe(name)+'" aria-label="'+safe(name)+', '+safe(group)+', drop-one R² '+format(drop,5)+'"><title>'+safe(name)+' · '+safe(group)+'; ΔR² '+format(drop,5)+'</title><circle cx="'+x(pc1)+'" cy="'+y(pc2)+'" r="13" fill="transparent"/><circle cx="'+x(pc1)+'" cy="'+y(pc2)+'" r="6" fill="'+palette[group]+'" stroke="var(--surface)" stroke-width="1.5"/></g>').join('') +
+    '</svg><div class="fingerprint-legend">' + Object.entries(palette).map(([name,color]) => '<span><i style="background:'+color+'"></i>'+safe(name)+'</span>').join('') +
+    '</div><p class="fingerprint-readout" aria-live="polite">Select a dimension to inspect its contribution.</p></div>';
+}
+
+function robustness(publication) {
+  const update = publication.experiment_update;
+  const judges = update.judge_scores.map(row => [row.model, ...row.scores.map(value => format(value))]);
+  const encodingRows = update.encoding.map(([name,score,lo,hi]) => [name, format(score,4), '['+format(lo,4)+', '+format(hi,4)+']']);
+  const sensitivityRows = [...update.dimensions].sort((a,b) => b[2]-a[2]).map(([group,name,drop,lo,hi]) =>
+    [name, group, format(drop,5), '['+format(lo,5)+', '+format(hi,5)+']']);
+  return section('robustness', 'Robustness analysis',
+    '<div id="judge-sensitivity">'+card('Judge sensitivity', table('Dialogue composite under four judges', ['Model', ...update.judge_names], judges, {models:true,modelHeaders:true}),
+      'All four judges grade the same recorded dialogues with the same reconstructed context and scoring rubric. Cells report dialogue composite scores; all 11 models follow the main-results order. Claude Opus 5 is the reference judge.')+'</div>' +
+    card('Reconstruction and input sensitivity', table('Alternative reconstruction models', ['Reconstruction model', 'Ranking correlation', 'Mean absolute score change', 'Maximum rank shift'],
+      [['Qwen3.8-Max','0.988','0.003','1'],['Gemini 3.8 Flash','0.988','0.004','1']]),
+      'Reconstruction substitution replays fixed dialogues with Claude Opus 5 held constant as Judge. Input-format comparisons preserve information content; the mean absolute score difference between natural-language and structured inputs is 0.0124 across the ten models in that comparison.') +
+    '<div id="human-review">'+card('Human review', researchBars(update.human_review) +
+      '<details class="research-values"><summary>Review rates</summary>' + table('Human endorsement of reconstruction and capability judgments', ['Judgment','Endorsement'], update.human_review.map(([name,rate]) => [name,percent(rate)]))+'</details>',
+      '22 trained annotators reviewed 311 turn-level records from five completed dialogues involving four systems. Endorsement is the proportion of eligible reviewed outputs judged to have dialogue evidence; eligibility and denominators depend on the component.')+'</div>' +
+    '<div id="end-to-end-ablation">'+card('End-to-end component ablations', researchBars(update.ablation) +
+      table('Human–Judge Agreement after online component removal', ['Configuration', 'Human–Judge Agreement'], update.ablation.map(([name,rate]) => [name,percent(rate)])),
+      update.ablation_note + ' Human–Judge Agreement is the share of sampled capability judgments endorsed by reviewers.')+'</div>' +
+    '<div id="joint-state-encoding">'+card('Joint encoding of interaction changes', researchBars(update.encoding,.4,4,'') +
+      table('Held-out activation-change prediction', ['Feature set','Out-of-fold R²','95% confidence interval'],encodingRows), update.encoding_note)+'</div>' +
+    '<div id="interaction-fingerprints">'+card('Interaction-dimension fingerprints', fingerprintChart(update.dimensions),
+      'Each point uses the reported PCA coordinates of an L2-normalized ridge coefficient vector. PCA uses no category labels; colors identify the four state families and Causal Chain. Select a point to inspect its drop-one-feature sensitivity.')+'</div>' +
+    card('Dimension-level sensitivity', '<details class="research-values"><summary>All 26 dimensions and confidence intervals</summary>'+table('Drop-one-dimension change in held-out R²',
+      ['Dimension','Family','ΔR²','95% confidence interval'],sensitivityRows)+'</details>',
+      'For each dimension, ΔR² equals the full model’s held-out R² minus the score after removing that feature and refitting with the same folds. Paired intervals use 1,000 case bootstraps within scenario cells.'));
 }
 
 function scenarios(models, matched) {
@@ -628,9 +643,20 @@ export function mountResults(root, publication, evidence, research, initialTopic
   const episodes = research.trajectories.episodes;
   root.innerHTML =
     resultPicker() +
-    mainResults(models, capabilityModels) + agentResults(models, agents) + robustness(models, evidence) +
+    mainResults(models, capabilityModels) + agentResults(capabilityModels, publication) + robustness(publication) +
     scenarios(models, matched) + personas() + participants(models, matrix) +
     dynamics(models, evidence, episodes) + costs();
   setupInteractions(root, models, capabilityModels, matrix, episodes, initialTopic, signal);
+  const focus = new URLSearchParams(location.hash.split('?')[1] || '').get('focus');
+  if (focus) requestAnimationFrame(() => root.querySelector('#' + CSS.escape(focus))?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  const inspect = target => {
+    const point = target.closest('[data-fingerprint]');
+    if (!point) return;
+    const row = publication.experiment_update.dimensions.find(r => r[1] === point.dataset.fingerprint);
+    root.querySelectorAll('.fingerprint-point').forEach(p => p.setAttribute('aria-pressed', String(p === point)));
+    root.querySelector('.fingerprint-readout').textContent = row[1] + ' · ' + row[0] + ' · ΔR² ' + format(row[2],5) + ' · 95% CI [' + format(row[3],5) + ', ' + format(row[4],5) + ']';
+  };
+  root.addEventListener('click', event => inspect(event.target), {signal});
+  root.addEventListener('keydown', event => { if (['Enter',' '].includes(event.key) && event.target.matches('[data-fingerprint]')) {event.preventDefault();inspect(event.target);} }, {signal});
   observeData(root, signal);
 }

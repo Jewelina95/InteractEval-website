@@ -7,7 +7,12 @@
     "passes": 3,
     "episodes_per_model": 2430,
     "standard_user": "claude-opus-5",
-    "judge": "Claude Opus 5"
+    "judge": "Claude Opus 5",
+    "models": 11,
+    "model_families": 7,
+    "initial_cases": 810,
+    "reconstruction_model": "Claude Opus 5",
+    "selection_cases_per_cell": 3
   },
   "tables": {
     "models": {
@@ -74,10 +79,22 @@
   "additional_capability_results": [
     {
       "name": "qwen4",
-      "source": "User-provided main-results row",
+      "source": "Latest supplied experiment manuscript, main results",
       "composite": 0.581,
-      "levels": [0.784, 0.763, 0.725, 0.679, 0.486, 0.436],
-      "stages": [0.775, 0.703, 0.461]
+      "levels": [
+        0.785,
+        0.763,
+        0.726,
+        0.674,
+        0.481,
+        0.436
+      ],
+      "stages": [
+        0.774,
+        0.7,
+        0.459
+      ],
+      "composite_sd": 0.0026
     }
   ],
   "models": [
@@ -186,7 +203,8 @@
           0.888,
           0.836
         ]
-      }
+      },
+      "composite_sd": 0.0017
     },
     {
       "name": "gpt-6-astra",
@@ -293,7 +311,8 @@
           0.899,
           0.827
         ]
-      }
+      },
+      "composite_sd": 0.002
     },
     {
       "name": "claude-fable-5.1",
@@ -400,7 +419,8 @@
           0.884,
           0.85
         ]
-      }
+      },
+      "composite_sd": 0.0032
     },
     {
       "name": "claude-opus-5",
@@ -507,7 +527,8 @@
           0.827,
           0.736
         ]
-      }
+      },
+      "composite_sd": 0.0025
     },
     {
       "name": "gpt-5.6-sol",
@@ -614,7 +635,8 @@
           0.822,
           0.726
         ]
-      }
+      },
+      "composite_sd": 0.0031
     },
     {
       "name": "qwen3.8-max",
@@ -721,7 +743,8 @@
           0.772,
           0.634
         ]
-      }
+      },
+      "composite_sd": 0.0025
     },
     {
       "name": "gemini-3.8-flash",
@@ -828,7 +851,8 @@
           0.707,
           0.548
         ]
-      }
+      },
+      "composite_sd": 0.0017
     },
     {
       "name": "deepseek-v4-pro",
@@ -935,7 +959,8 @@
           0.5,
           0.031
         ]
-      }
+      },
+      "composite_sd": 0.003
     },
     {
       "name": "kimi-k3",
@@ -1042,7 +1067,8 @@
           0.806,
           0.508
         ]
-      }
+      },
+      "composite_sd": 0.002
     },
     {
       "name": "glm-5.3-flash",
@@ -1149,7 +1175,8 @@
           0.635,
           0.258
         ]
-      }
+      },
+      "composite_sd": 0.0031
     }
   ],
   "agents": [
@@ -1157,258 +1184,295 @@
       "base_model": "claude-opus-5.5",
       "architecture": "MetaMind",
       "composite": 0.657,
-      "active_adaptation": 0.564,
-      "purpose_delta": -0.097
+      "active_adaptation": 0.564
     },
     {
       "base_model": "claude-opus-5.5",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.668,
-      "active_adaptation": 0.58,
-      "purpose_delta": -0.131
+      "active_adaptation": 0.58
     },
     {
       "base_model": "claude-opus-5.5",
       "architecture": "Claude Code",
       "composite": 0.665,
-      "active_adaptation": 0.577,
-      "purpose_delta": -0.147
+      "active_adaptation": 0.577
+    },
+    {
+      "base_model": "claude-opus-5.5",
+      "architecture": "DeepSeek Harness",
+      "composite": 0.66,
+      "active_adaptation": 0.569
     },
     {
       "base_model": "gpt-6-astra",
       "architecture": "MetaMind",
       "composite": 0.651,
-      "active_adaptation": 0.558,
-      "purpose_delta": -0.097
+      "active_adaptation": 0.558
     },
     {
       "base_model": "gpt-6-astra",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.663,
-      "active_adaptation": 0.573,
-      "purpose_delta": -0.117
+      "active_adaptation": 0.573
     },
     {
       "base_model": "gpt-6-astra",
-      "architecture": "Claude Code",
-      "composite": 0.652,
-      "active_adaptation": 0.563,
-      "purpose_delta": -0.128
+      "architecture": "DeepSeek Harness",
+      "composite": 0.653,
+      "active_adaptation": 0.561
     },
     {
       "base_model": "claude-fable-5.1",
       "architecture": "MetaMind",
       "composite": 0.642,
-      "active_adaptation": 0.543,
-      "purpose_delta": -0.089
+      "active_adaptation": 0.543
     },
     {
       "base_model": "claude-fable-5.1",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.649,
-      "active_adaptation": 0.553,
-      "purpose_delta": -0.133
+      "active_adaptation": 0.553
     },
     {
       "base_model": "claude-fable-5.1",
       "architecture": "Claude Code",
       "composite": 0.646,
-      "active_adaptation": 0.55,
-      "purpose_delta": -0.149
+      "active_adaptation": 0.55
+    },
+    {
+      "base_model": "claude-fable-5.1",
+      "architecture": "DeepSeek Harness",
+      "composite": 0.641,
+      "active_adaptation": 0.541
+    },
+    {
+      "base_model": "qwen4",
+      "architecture": "MetaMind",
+      "composite": 0.61,
+      "active_adaptation": 0.495
+    },
+    {
+      "base_model": "qwen4",
+      "architecture": "Cognitive Harness",
+      "composite": 0.623,
+      "active_adaptation": 0.509
+    },
+    {
+      "base_model": "qwen4",
+      "architecture": "DeepSeek Harness",
+      "composite": 0.612,
+      "active_adaptation": 0.498
     },
     {
       "base_model": "claude-opus-5",
       "architecture": "MetaMind",
       "composite": 0.571,
-      "active_adaptation": 0.433,
-      "purpose_delta": -0.123
+      "active_adaptation": 0.433
     },
     {
       "base_model": "claude-opus-5",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.587,
-      "active_adaptation": 0.455,
-      "purpose_delta": -0.179
+      "active_adaptation": 0.455
     },
     {
       "base_model": "claude-opus-5",
       "architecture": "Claude Code",
       "composite": 0.583,
-      "active_adaptation": 0.451,
-      "purpose_delta": -0.193
+      "active_adaptation": 0.451
+    },
+    {
+      "base_model": "claude-opus-5",
+      "architecture": "DeepSeek Harness",
+      "composite": 0.575,
+      "active_adaptation": 0.439
     },
     {
       "base_model": "gpt-5.6-sol",
       "architecture": "MetaMind",
       "composite": 0.545,
-      "active_adaptation": 0.396,
-      "purpose_delta": 0.009
+      "active_adaptation": 0.396
     },
     {
       "base_model": "gpt-5.6-sol",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.566,
-      "active_adaptation": 0.421,
-      "purpose_delta": -0.038
+      "active_adaptation": 0.421
     },
     {
       "base_model": "gpt-5.6-sol",
-      "architecture": "Claude Code",
-      "composite": 0.554,
-      "active_adaptation": 0.41,
-      "purpose_delta": -0.043
+      "architecture": "DeepSeek Harness",
+      "composite": 0.543,
+      "active_adaptation": 0.394
     },
     {
       "base_model": "qwen3.8-max",
       "architecture": "MetaMind",
       "composite": 0.519,
-      "active_adaptation": 0.352,
-      "purpose_delta": -0.068
+      "active_adaptation": 0.352
     },
     {
       "base_model": "qwen3.8-max",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.538,
-      "active_adaptation": 0.38,
-      "purpose_delta": -0.123
+      "active_adaptation": 0.38
     },
     {
       "base_model": "qwen3.8-max",
-      "architecture": "Claude Code",
-      "composite": 0.526,
-      "active_adaptation": 0.37,
-      "purpose_delta": -0.141
+      "architecture": "DeepSeek Harness",
+      "composite": 0.522,
+      "active_adaptation": 0.357
     },
     {
       "base_model": "gemini-3.8-flash",
       "architecture": "MetaMind",
       "composite": 0.49,
-      "active_adaptation": 0.307,
-      "purpose_delta": 0.03
+      "active_adaptation": 0.307
     },
     {
       "base_model": "gemini-3.8-flash",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.509,
-      "active_adaptation": 0.332,
-      "purpose_delta": -0.03
+      "active_adaptation": 0.332
     },
     {
       "base_model": "gemini-3.8-flash",
-      "architecture": "Claude Code",
-      "composite": 0.497,
-      "active_adaptation": 0.322,
-      "purpose_delta": -0.04
+      "architecture": "DeepSeek Harness",
+      "composite": 0.487,
+      "active_adaptation": 0.304
     },
     {
       "base_model": "deepseek-v4-pro",
       "architecture": "MetaMind",
       "composite": 0.473,
-      "active_adaptation": 0.233,
-      "purpose_delta": -0.085
+      "active_adaptation": 0.233
     },
     {
       "base_model": "deepseek-v4-pro",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.493,
-      "active_adaptation": 0.262,
-      "purpose_delta": -0.173
+      "active_adaptation": 0.262
     },
     {
       "base_model": "deepseek-v4-pro",
-      "architecture": "Claude Code",
-      "composite": 0.482,
-      "active_adaptation": 0.252,
-      "purpose_delta": -0.191
+      "architecture": "DeepSeek Harness",
+      "composite": 0.477,
+      "active_adaptation": 0.241
     },
     {
       "base_model": "kimi-k3",
       "architecture": "MetaMind",
       "composite": 0.465,
-      "active_adaptation": 0.268,
-      "purpose_delta": -0.036
+      "active_adaptation": 0.268
     },
     {
       "base_model": "kimi-k3",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.488,
-      "active_adaptation": 0.3,
-      "purpose_delta": -0.111
+      "active_adaptation": 0.3
     },
     {
       "base_model": "kimi-k3",
-      "architecture": "Claude Code",
-      "composite": 0.476,
-      "active_adaptation": 0.289,
-      "purpose_delta": -0.118
+      "architecture": "DeepSeek Harness",
+      "composite": 0.463,
+      "active_adaptation": 0.265
     },
     {
       "base_model": "glm-5.3-flash",
       "architecture": "MetaMind",
       "composite": 0.456,
-      "active_adaptation": 0.259,
-      "purpose_delta": 0.051
+      "active_adaptation": 0.259
     },
     {
       "base_model": "glm-5.3-flash",
-      "architecture": "Cognizer",
+      "architecture": "Cognitive Harness",
       "composite": 0.477,
-      "active_adaptation": 0.286,
-      "purpose_delta": -0.014
+      "active_adaptation": 0.286
     },
     {
       "base_model": "glm-5.3-flash",
-      "architecture": "Claude Code",
-      "composite": 0.466,
-      "active_adaptation": 0.276,
-      "purpose_delta": -0.038
+      "architecture": "DeepSeek Harness",
+      "composite": 0.458,
+      "active_adaptation": 0.262
     }
   ],
   "architecture_gains": [
     {
       "architecture": "MetaMind",
-      "composite": 0.033,
+      "composite": 0.026,
       "stages": [
-        0.012,
+        0.009,
         0.026,
-        0.043
+        0.03
       ],
-      "purpose_delta": 0.025,
       "purpose_gains": {
-        "functional": 0.021,
-        "mixed": 0.032,
-        "nonfunctional": 0.046
-      }
+        "functional": 0.018,
+        "nonfunctional": 0.03
+      },
+      "purpose_delta": 0.012,
+      "matched_bases": [
+        "claude-opus-5.5",
+        "claude-fable-5.1",
+        "claude-opus-5"
+      ]
     },
     {
-      "architecture": "Cognizer",
-      "composite": 0.05,
+      "architecture": "Cognitive Harness",
+      "composite": 0.037,
       "stages": [
-        0.012,
-        0.038,
-        0.066
+        0.01,
+        0.035,
+        0.046
       ],
-      "purpose_delta": -0.029,
       "purpose_gains": {
-        "functional": 0.061,
-        "mixed": 0.056,
-        "nonfunctional": 0.032
-      }
+        "functional": 0.045,
+        "nonfunctional": 0.033
+      },
+      "purpose_delta": -0.012,
+      "matched_bases": [
+        "claude-opus-5.5",
+        "claude-fable-5.1",
+        "claude-opus-5"
+      ]
     },
     {
       "architecture": "Claude Code",
-      "composite": 0.041,
+      "composite": 0.034,
       "stages": [
-        0.016,
-        0.024,
-        0.058
+        0.008,
+        0.031,
+        0.043
       ],
-      "purpose_delta": -0.043,
       "purpose_gains": {
-        "functional": 0.062,
-        "mixed": 0.042,
-        "nonfunctional": 0.019
-      }
+        "functional": 0.04,
+        "nonfunctional": 0.031
+      },
+      "purpose_delta": -0.009,
+      "matched_bases": [
+        "claude-opus-5.5",
+        "claude-fable-5.1",
+        "claude-opus-5"
+      ]
+    },
+    {
+      "architecture": "DeepSeek Harness",
+      "composite": 0.028,
+      "stages": [
+        0.009,
+        0.028,
+        0.033
+      ],
+      "purpose_gains": {
+        "functional": 0.023,
+        "nonfunctional": 0.03
+      },
+      "purpose_delta": 0.007,
+      "matched_bases": [
+        "claude-opus-5.5",
+        "claude-fable-5.1",
+        "claude-opus-5"
+      ]
     }
   ],
   "interaction_matrix": [
@@ -1623,5 +1687,465 @@
         0.352
       ]
     }
-  ]
+  ],
+  "experiment_update": {
+    "source": "Revised experiment manuscript supplied on 2026-11-30",
+    "date": "2026-11-30",
+    "model_order": [
+      "claude-opus-5.5",
+      "gpt-6-astra",
+      "claude-fable-5.1",
+      "qwen4",
+      "claude-opus-5",
+      "gpt-5.6-sol",
+      "qwen3.8-max",
+      "gemini-3.8-flash",
+      "deepseek-v4-pro",
+      "kimi-k3",
+      "glm-5.3-flash"
+    ],
+    "judge_names": [
+      "Claude Opus 5",
+      "GPT-6 Astra",
+      "Gemini 3.8 Flash",
+      "Qwen3.8-Max"
+    ],
+    "judge_scores": [
+      {
+        "model": "claude-opus-5.5",
+        "scores": [
+          0.636,
+          0.634,
+          0.633,
+          0.667
+        ]
+      },
+      {
+        "model": "gpt-6-astra",
+        "scores": [
+          0.629,
+          0.631,
+          0.63,
+          0.646
+        ]
+      },
+      {
+        "model": "claude-fable-5.1",
+        "scores": [
+          0.616,
+          0.619,
+          0.62,
+          0.647
+        ]
+      },
+      {
+        "model": "qwen4",
+        "scores": [
+          0.581,
+          0.57,
+          0.59,
+          0.611
+        ]
+      },
+      {
+        "model": "claude-opus-5",
+        "scores": [
+          0.54,
+          0.527,
+          0.547,
+          0.564
+        ]
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "scores": [
+          0.515,
+          0.507,
+          0.511,
+          0.539
+        ]
+      },
+      {
+        "model": "qwen3.8-max",
+        "scores": [
+          0.482,
+          0.46,
+          0.498,
+          0.523
+        ]
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "scores": [
+          0.45,
+          0.44,
+          0.47,
+          0.488
+        ]
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "scores": [
+          0.43,
+          0.415,
+          0.443,
+          0.458
+        ]
+      },
+      {
+        "model": "kimi-k3",
+        "scores": [
+          0.425,
+          0.401,
+          0.421,
+          0.469
+        ]
+      },
+      {
+        "model": "glm-5.3-flash",
+        "scores": [
+          0.414,
+          0.408,
+          0.415,
+          0.448
+        ]
+      }
+    ],
+    "human_review": [
+      [
+        "Latent State Update",
+        0.844
+      ],
+      [
+        "Stable Gate",
+        0.842
+      ],
+      [
+        "Causal-Chain Update",
+        0.996
+      ],
+      [
+        "Dialogue Control",
+        0.974
+      ],
+      [
+        "L1 · Goal preservation",
+        0.988
+      ],
+      [
+        "L2 · Information uptake",
+        0.951
+      ],
+      [
+        "L3 · State progression",
+        0.94
+      ],
+      [
+        "L4 · Contextual expression",
+        0.923
+      ],
+      [
+        "L5 · Proactive agency",
+        0.789
+      ],
+      [
+        "L6 · Long-horizon coherence",
+        0.74
+      ]
+    ],
+    "ablation": [
+      [
+        "InteractNet",
+        0.921
+      ],
+      [
+        "Without Latent State",
+        0.826
+      ],
+      [
+        "Without Causal Chain",
+        0.862
+      ],
+      [
+        "Without Both",
+        0.758
+      ]
+    ],
+    "encoding": [
+      [
+        "Controls",
+        0.1001,
+        0.0961,
+        0.1042
+      ],
+      [
+        "Controls + Latent State",
+        0.3126,
+        0.3077,
+        0.3172
+      ],
+      [
+        "Controls + Causal Chain",
+        0.1494,
+        0.1446,
+        0.1544
+      ],
+      [
+        "Controls + Both",
+        0.3632,
+        0.3589,
+        0.3674
+      ]
+    ],
+    "dimensions": [
+      [
+        "Internal",
+        "Trust",
+        0.01463,
+        0.01345,
+        0.01572,
+        -0.451,
+        -0.139
+      ],
+      [
+        "Internal",
+        "Vigilance",
+        0.00646,
+        0.0057,
+        0.00717,
+        -0.452,
+        0.073
+      ],
+      [
+        "Internal",
+        "Hostility",
+        -2e-05,
+        -0.00021,
+        0.00019,
+        -0.079,
+        0
+      ],
+      [
+        "Internal",
+        "Affection",
+        0.00228,
+        0.00187,
+        0.00272,
+        0.08,
+        -0.061
+      ],
+      [
+        "Internal",
+        "Anxiety",
+        0.00927,
+        0.0083,
+        0.01024,
+        -0.294,
+        0.051
+      ],
+      [
+        "Internal",
+        "Emotional Stability",
+        0.00693,
+        0.00607,
+        0.00788,
+        -0.285,
+        -0.106
+      ],
+      [
+        "Internal",
+        "Impulse Control",
+        0.00628,
+        0.00546,
+        0.00716,
+        -0.345,
+        0.267
+      ],
+      [
+        "Internal",
+        "Internal Conflict",
+        0.00747,
+        0.00652,
+        0.00837,
+        -0.114,
+        0.026
+      ],
+      [
+        "Internal",
+        "Curiosity",
+        0.02074,
+        0.01946,
+        0.02195,
+        -0.291,
+        -0.177
+      ],
+      [
+        "Internal",
+        "Frustration",
+        0.00885,
+        0.008,
+        0.00965,
+        -0.403,
+        -0.206
+      ],
+      [
+        "Internal",
+        "Desperation",
+        4e-05,
+        -0.0002,
+        0.00028,
+        -0.248,
+        -0.156
+      ],
+      [
+        "Relational",
+        "Intimacy Shift",
+        0.01166,
+        0.01067,
+        0.0127,
+        0.101,
+        -0.234
+      ],
+      [
+        "Relational",
+        "Dominance Shift",
+        0.01308,
+        0.01184,
+        0.01445,
+        0.17,
+        -0.259
+      ],
+      [
+        "Relational",
+        "Boundary Violation",
+        0.00366,
+        0.00306,
+        0.00434,
+        -0.029,
+        0.379
+      ],
+      [
+        "Relational",
+        "Dependency Signal",
+        0.00274,
+        0.00219,
+        0.00335,
+        0.366,
+        0.19
+      ],
+      [
+        "World Mechanism",
+        "Mechanism Awareness",
+        0.02172,
+        0.02051,
+        0.02293,
+        0.262,
+        -0.028
+      ],
+      [
+        "World Mechanism",
+        "Taboo Triggered",
+        -0.00035,
+        -0.00057,
+        -0.00012,
+        0.518,
+        0.204
+      ],
+      [
+        "World Mechanism",
+        "Contradiction Risk",
+        0.01253,
+        0.01156,
+        0.01358,
+        0.199,
+        -0.073
+      ],
+      [
+        "World Mechanism",
+        "Rule Exposure Risk",
+        -0.0002,
+        -0.00046,
+        5e-05,
+        0.01,
+        0.715
+      ],
+      [
+        "Goal",
+        "Primary Goal",
+        0.02158,
+        0.02047,
+        0.02272,
+        0.144,
+        0.382
+      ],
+      [
+        "Goal",
+        "Defense Goal",
+        0.00611,
+        0.00541,
+        0.00682,
+        0.212,
+        0.012
+      ],
+      [
+        "Goal",
+        "Goal Shift Detected",
+        0.02547,
+        0.02395,
+        0.02713,
+        -0.084,
+        0.361
+      ],
+      [
+        "Goal",
+        "Negotiation Mode",
+        0.0099,
+        0.00905,
+        0.01078,
+        0.408,
+        0.064
+      ],
+      [
+        "Causal Chain",
+        "Past",
+        0.00554,
+        0.00489,
+        0.00625,
+        0.229,
+        -0.477
+      ],
+      [
+        "Causal Chain",
+        "Current",
+        0.02201,
+        0.02091,
+        0.02313,
+        0.337,
+        -0.378
+      ],
+      [
+        "Causal Chain",
+        "Future",
+        0.02108,
+        0.01978,
+        0.02241,
+        0.038,
+        -0.43
+      ]
+    ],
+    "protocol": {
+      "assistant": "Qwen3.8-27B",
+      "user": "Claude Opus 5",
+      "reconstruction": "Claude Opus 5",
+      "initial_cases": 135,
+      "cases_per_cell": 5,
+      "folds": 5,
+      "features": 26,
+      "latent_features": 23,
+      "bootstrap_samples": 1000
+    },
+    "matched_agent_note": "Equal weights across Claude Opus 5.5, Claude Fable 5.1, and Claude Opus 5. Open-ended pools Mixed and Nonfunctional cells with equal cell weights; all conditions use three independent runs.",
+    "ablation_note": "Each condition independently regenerates trajectories from matched initial cases, environments, participant profiles, and fixed assistant, user, and judge models. The selected component and its downstream read/write connections are removed from the online loop. Human reviewers endorse capability judgments using the same scenario-based sampling protocol.",
+    "encoding_note": "Qwen3.8-27B is the Assistant; Claude Opus 5 is the User and Reconstruction model. Five cases in each of 27 scenario cells yield 135 initial cases. Five-fold case-grouped ridge regression predicts absolute MLP activation changes at consecutive assistant decision points across all Transformer blocks. The 26 change features comprise 23 participant-state entries and Past, Current, and Future. Controls cover turn index, context length, new-exchange length, and text features. Preprocessing and penalty selection use training folds only. Reconstructed records and future utterances are not fed to the probed model. Intervals use 1,000 case bootstraps within scenario cells."
+  }
 }

@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
 const data=JSON.parse(fs.readFileSync('data/findings-v5.json','utf8'));
-assert.equal(data.findings.length,40);
+assert.equal(data.findings.length,43);
 assert.equal(data.categories.length,7);
 const ids=new Set(data.findings.map(f=>f.id));
-assert.equal(ids.size,40);
+assert.equal(ids.size,43);
 const categorized=data.categories.flatMap(c=>c.finding_ids);
-assert.equal(categorized.length,40);
-assert.equal(new Set(categorized).size,40);
+assert.equal(categorized.length,43);
+assert.equal(new Set(categorized).size,43);
 for(const f of data.findings){
  assert.ok(data.categories.find(c=>c.slug===f.category_slug)?.finding_ids.includes(f.id));
  assert.ok(f.summary_en&&f.limitation_en);
@@ -27,7 +27,7 @@ for(const file of ['explorer.js','navigation.js','metric-guide.js','results-expl
 }
 c.catalog=data;c.extra=JSON.parse(fs.readFileSync('data/findings-evidence.json','utf8'));c.published=JSON.parse(fs.readFileSync('data/paper-results.json','utf8'));c.research=JSON.parse(fs.readFileSync('data/research-evidence.json','utf8'));
 vm.runInContext('findingsResearch=catalog;findingsEvidence=extra;publication=published;researchEvidence=research;configureFindingMeasures();',c);
-for(const f of data.findings){
+for(const f of data.findings.filter(f=>!f.results_topic)){
  c.location.hash=`#comparisons?measure=${f.measure}&finding=${f.id}`;
  c.selected=f;
  vm.runInContext('mainComparisonMeasure=selected.measure;mainComparisonGroup=mainComparisonGroups.find(g=>g.items.some(i=>i[0]===selected.measure)).id;',c);
@@ -44,7 +44,7 @@ for(const f of data.findings){
  assert.ok(/<table|evidence-bars|comparison-bars|architecture-comparison-grid/.test(html),f.id+' missing evidence');
 }
 c.location.hash='#key-findings';
-const approved=['F01','F07','F09','F14','F22','F26','F30'];
+const approved=['F01','F07','F09','F14','F22','F26','F30','F49','F50','F51'];
 assert.deepEqual(data.published_ids,approved);
 assert.deepEqual(data.homepage_ids,approved);
 const homepage=vm.runInContext('coreFindings(true)',c);
@@ -58,7 +58,7 @@ for (const findingsPage of [homepage, standalone]) {
 }
 assert.ok(!homepage.includes('All findings'));
 assert.ok(!homepage.includes('home-finding-search'));
-for(const id of data.homepage_ids)assert.ok(homepage.includes(id==='F30'?'#future-directions?direction=creativity':"measure="+encodeURIComponent(data.findings.find(f=>f.id===id).measure)));
+for(const id of data.homepage_ids.filter(id=>!data.findings.find(f=>f.id===id).results_topic))assert.ok(homepage.includes(id==='F30'?'#future-directions?direction=creativity':"measure="+encodeURIComponent(data.findings.find(f=>f.id===id).measure)));
 assert.ok(!homepage.includes('data-finding-measure='));
 assert.ok(!homepage.includes('class="finding-category-tag"'));
 assert.ok(!homepage.includes('finding-category-nav'));
@@ -85,7 +85,7 @@ const span=values=>Math.max(...values)-Math.min(...values);
 assert.ok(Math.abs(span(c.published.models.map(m=>m.duration.adaptive))-0.223)<1e-10);
 assert.ok(Math.abs(span(c.published.models.map(m=>m.duration.fixed[2]))-0.267)<1e-10);
 
-console.log(`${approved.length} latest reviewed findings render without categories; 40 archived evidence routes remain valid; list order, review states, key metrics and original destinations verified.`);
+console.log(`${approved.length} latest reviewed findings render without categories; 40 existing evidence routes remain valid; list order, review states, key metrics and original destinations verified.`);
 
 c.location.hash='#comparisons?measure=pairings&finding=F19';
 vm.runInContext("mainComparisonMeasure='pairings'",c);
@@ -123,3 +123,16 @@ for(const group of groups){
  }
 }
 console.log(`${measures.length} measures render in the requested paper hierarchy; main-result sensitivity and nested robustness destinations verified.`);
+
+for (const id of ['F49','F50','F51']) {
+ const finding=data.findings.find(f=>f.id===id);
+ assert.ok(homepage.includes('topic=robustness&focus='+finding.results_card));
+}
+assert.equal(c.published.agents.length,36);
+assert.equal(c.published.agents.filter(r=>r.architecture==='Claude Code').length,3);
+assert.equal(c.published.architecture_gains.length,4);
+assert.deepEqual(Array.from(c.published.experiment_update.ablation,r=>r[1]),[.921,.826,.862,.758]);
+assert.equal(c.published.experiment_update.dimensions.length,26);
+assert.equal(c.published.experiment_update.encoding[3][1],.3632);
+assert.ok(!JSON.stringify(c.published).includes('Cognizer'));
+console.log('New manuscript data: matched harnesses, online ablations, representation fingerprints and focused findings verified.');
