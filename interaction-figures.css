@@ -311,3 +311,5 @@
 @media (max-width: 800px) {
   .method-diagram .pipeline-picture img { width: 100%; }
 }
+
+.pipeline-notation-note{font:13px/1.5 var(--sans);color:#625e55;margin:12px 4px 0}.pipeline-notation-note var{font-family:Georgia,serif}

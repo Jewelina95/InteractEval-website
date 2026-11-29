@@ -58,7 +58,7 @@ window.interactNetTheory = (() => {
   <div class="theory-world-definition"><span class="theory-kicker">Interaction world <var>𝒲</var></span><strong>World model <var>m</var></strong><span>Initial law · actions · transitions · observations · turn and termination rules</span></div>
   <div class="theory-actual-state"><span>Actual world state</span><var>X<sub>t</sub> = (S<sub>t</sub>, Ψ<sub>t</sub>)</var></div>
   <div class="theory-view-pair"><div><b>Participant view <var>H<sub>t</sub><sup>i</sup></var></b><span>Retained observations and actions</span></div><div><b>Evaluator record <var>H<sub>t</sub><sup>0</sup></var></b><span>Retained evaluator observations</span></div></div>
-  <div class="theory-reconstruction-result"><span aria-hidden="true">↓</span><b>Reconstruction <var>r<sub>t</sub></var></b><div><span>Environment <var>S&#770;<sub>t</sub></var></span><span>Latent state <var>Ψ&#770;<sub>t</sub></var></span><span>Causal chain <var>E<sub>t</sub></var></span></div></div>
+  <div class="theory-reconstruction-result"><span aria-hidden="true">↓</span><b>Reconstruction <var>r<sub>t</sub></var></b><div><span>Environment <var>S<sub>t</sub></var></span><span>Latent state <var>Ψ<sub>t</sub></var></span><span>Causal chain <var>Ξ<sub>t</sub></var></span></div></div>
  <div class="foundation-principle"><b>Preserve what evaluation needs</b><span>Evaluation queries and their uncertainty remain recoverable from the reconstruction.</span><var>q(H<sub>t</sub><sup>0</sup>) = q̄(r<sub>t</sub>)</var></div>
  </div>
  <details class="theory-details"><summary>Information, reconstruction, and identification</summary><dl class="theory-symbols">
@@ -67,7 +67,7 @@ window.interactNetTheory = (() => {
  <dt><var>β</var></dt><dd>The joint distribution of initial world states and initial information induced by sample construction.</dd>
  <dt><var>H<sub>t</sub><sup>i</sup></var></dt><dd>Information available to participant <var>i</var> at a decision: the role-conditioned view and dialogue history.</dd>
  <dt><var>H<sub>t</sub><sup>0</sup></var></dt><dd>The information available to the evaluator, recorded in the Evaluator Record.</dd>
- <dt><var>r<sub>t</sub> = r(H<sub>t</sub><sup>0</sup>)</var></dt><dd>A representation sufficient for the chosen evaluation queries, including uncertainty (Eq. 9). The architecture implements it through the Effective Environment, Latent State Record, and Causal Chain.</dd>
+ <dt><var>r<sub>t</sub> = r(H<sub>t</sub><sup>0</sup>)</var></dt><dd>A representation sufficient for the chosen evaluation queries, including uncertainty (Eq. 9). The engineering components reconstruct the external state Sₜ, participant states Ψₜ, and history Ξₜ. These symbols identify inference targets; the inferred record is rₜ.</dd>
  <dt>More observations</dt><dd>Under a fixed candidate model, retained information can reduce minimum squared reconstruction risk for a fixed past property (Eq. 6).</dd>
  <dt>Compatible explanations</dt><dd>Identification considers all admitted models and histories compatible with the observation protocol and record (Eqs. 7–8). Later evidence can inform retrospective reconstruction; prospective judgments use the actor’s information at the decision.</dd></dl></details></section>
 <section class="theory-row theory-row--time" aria-label="Movie Evaluation Theory: contribution relative to a reference continuation">
