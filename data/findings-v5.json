@@ -120,7 +120,8 @@
     "F30",
     "F49",
     "F50",
-    "F51"
+    "F51",
+    "F52"
   ],
   "homepage_ids": [
     "F01",
@@ -132,7 +133,8 @@
     "F30",
     "F49",
     "F50",
-    "F51"
+    "F51",
+    "F52"
   ],
   "status": "Updated against the supplied 2026-11-30 experiment manuscript",
   "principle": "Each finding has one primary research-question category. Related findings and next steps are navigational connections, not causal inferences.",
@@ -221,7 +223,8 @@
         "F23",
         "F24",
         "F28",
-        "F46"
+        "F46",
+        "F52"
       ],
       "transition_to_next_zh": "交互复杂性会放大差距；能否通过认知架构增强主动能力？",
       "next_category": "C05",
@@ -914,7 +917,7 @@
       "note": ""
     }
   ],
-  "reviewed_count": "10",
+  "reviewed_count": "11",
   "source_review": {
     "url": "https://docs.google.com/spreadsheets/d/1ALnCQklBXagNB87tN8BHyxlfuR50Jl6cZcJpSRDvJ5s/edit?usp=sharing",
     "modified_time": "2026-11-09T16:06:49.484Z",
@@ -2746,11 +2749,11 @@
     },
     {
       "id": "F49",
-      "title_en": "World reconstruction improves agreement with human judgments.",
-      "title_zh": "World reconstruction improves agreement with human judgments.",
-      "summary_en": "Human–Judge Agreement falls from 92.1% to 82.6% without Latent State, 86.2% without Causal Chain, and 75.8% without both.",
-      "evidence_summary_en": "Human–Judge Agreement falls from 92.1% to 82.6% without Latent State, 86.2% without Causal Chain, and 75.8% without both.",
-      "supporting_data": "Human–Judge Agreement falls from 92.1% to 82.6% without Latent State, 86.2% without Causal Chain, and 75.8% without both.",
+      "title_en": "Interaction-world reconstruction aligns with human understanding of interaction.",
+      "title_zh": "构建的交互世界与人类对交互的认知判断相契合。",
+      "summary_en": "Human review supports the framework’s reconstruction of the interaction world and its behavioral judgments. Endorsement reaches 99.6% for Causal-Chain Update and 97.4% for Dialogue Control, while L1–L4 judgments each exceed 92%.",
+      "evidence_summary_en": "Twenty-two trained reviewers assess 311 turn-level records. Endorsement is 84.4% for Latent State Update, 84.2% for the Stable Gate, 99.6% for Causal-Chain Update, and 97.4% for Dialogue Control; L1–L4 each exceed 92%.",
+      "supporting_data": "Twenty-two trained reviewers assess 311 turn-level records. Endorsement is 84.4% for Latent State Update, 84.2% for the Stable Gate, 99.6% for Causal-Chain Update, and 97.4% for Dialogue Control; L1–L4 each exceed 92%.",
       "measure": "end-to-end-ablation",
       "paper_source": "Latest supplied manuscript, Section 4.4",
       "limitation_en": "Each condition generates new online trajectories from matched initial cases; human review is conducted separately under the same protocol.",
@@ -2764,16 +2767,16 @@
       "review_status": "confirmed",
       "published": true,
       "results_topic": "robustness",
-      "results_card": "end-to-end-ablation",
+      "results_card": "human-review",
       "verified_pages": []
     },
     {
       "id": "F50",
-      "title_en": "Latent states and causal history jointly track internal changes.",
-      "title_zh": "Latent states and causal history jointly track internal changes.",
-      "summary_en": "Held-out activation-change R² is 0.3632 with both feature groups, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
-      "evidence_summary_en": "Held-out activation-change R² is 0.3632 with both feature groups, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
-      "supporting_data": "Held-out activation-change R² is 0.3632 with both feature groups, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
+      "title_en": "Latent State and Causal Chain capture neural signatures of interaction cognition.",
+      "title_zh": "潜在状态与因果链刻画了交互认知对应的神经活动。",
+      "summary_en": "The two reconstructed components correspond to systematic changes in the model’s internal neural computation, jointly explaining activation changes beyond textual and positional controls.",
+      "evidence_summary_en": "In Qwen3.8-27B, joint Latent State and Causal Chain features explain held-out activation changes with R² = 0.3632, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
+      "supporting_data": "In Qwen3.8-27B, joint Latent State and Causal Chain features explain held-out activation changes with R² = 0.3632, compared with 0.3126 for Latent State, 0.1494 for Causal Chain, and 0.1001 for controls.",
       "measure": "joint-state-encoding",
       "paper_source": "Latest supplied manuscript, Section 4.4",
       "limitation_en": "135 initial cases; five-fold case-grouped validation on Qwen3.8-27B assistant activations across all Transformer blocks.",
@@ -2792,11 +2795,11 @@
     },
     {
       "id": "F51",
-      "title_en": "Interaction dimensions have distinct internal signatures.",
-      "title_zh": "Interaction dimensions have distinct internal signatures.",
-      "summary_en": "Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each contribute to held-out activation-change prediction; the 26 coefficient fingerprints occupy different positions in the reported PCA projection.",
-      "evidence_summary_en": "Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each contribute to held-out activation-change prediction; the 26 coefficient fingerprints occupy different positions in the reported PCA projection.",
-      "supporting_data": "Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each contribute to held-out activation-change prediction; the 26 coefficient fingerprints occupy different positions in the reported PCA projection.",
+      "title_en": "Interaction cognition has a multidimensional internal organization.",
+      "title_zh": "交互认知具有多维、结构化的内部表征。",
+      "summary_en": "Internal, relational, world-mechanism, goal, and causal dimensions reveal complementary structure in the model’s neural responses during interaction.",
+      "evidence_summary_en": "Across 26 reconstructed dimensions in Qwen3.8-27B, drop-one-feature refits quantify conditional contributions and normalized neural coefficient fingerprints reveal differences in response patterns. Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each add held-out explanatory information.",
+      "supporting_data": "Across 26 reconstructed dimensions in Qwen3.8-27B, drop-one-feature refits quantify conditional contributions and normalized neural coefficient fingerprints reveal differences in response patterns. Current, Future, Curiosity, Mechanism Awareness, and Goal Shift Detected each add held-out explanatory information.",
       "measure": "interaction-fingerprints",
       "paper_source": "Latest supplied manuscript, Section 4.4",
       "limitation_en": "Dimension sensitivities use drop-one-feature refits. PCA uses normalized fitted coefficients without category labels.",
@@ -2812,6 +2815,31 @@
       "results_topic": "robustness",
       "results_card": "interaction-fingerprints",
       "verified_pages": []
+    },
+    {
+      "id": "F52",
+      "title_en": "Models exhibit distinctive and recognizable interaction personas.",
+      "title_zh": "模型呈现可辨识的交互人格与行为风格。",
+      "summary_en": "Role-specific personas capture recurring model behaviors that identify their source models well above random matching.",
+      "evidence_summary_en": "Across eleven models and 27 scenario cells, blind dialogue–persona matching reaches 52.2% for the Assistant role and 44.8% for the User role, compared with 9.1% expected under random one-to-one matching. Each role contains 297 assignments.",
+      "supporting_data": "Assistant-role identification 52.2%; User-role identification 44.8%; chance 9.1%; 297 assignments per role.",
+      "measure": "persona-identification",
+      "paper_source": "Author-supplied Phenomena tables 12–13, 2026-11-30",
+      "limitation_en": "Claude Opus 5.5 abstracts and identifies role-specific personas; Claude Opus 5 is the fixed counterpart. Persona descriptions exclude verbatim evidence quotations during matching.",
+      "limitation": "Claude Opus 5.5 abstracts and identifies role-specific personas; Claude Opus 5 is the fixed counterpart. Persona descriptions exclude verbatim evidence quotations during matching.",
+      "tier_en": "Core finding",
+      "editorial_tier": "Core finding",
+      "related_ids": [
+        "F22"
+      ],
+      "review_status": "confirmed",
+      "published": true,
+      "results_topic": "personas",
+      "results_card": "persona-identification",
+      "verified_pages": [],
+      "category_id": "C04",
+      "category_slug": "partners",
+      "category_en": "Partner and Group Effects"
     }
   ],
   "verification": {

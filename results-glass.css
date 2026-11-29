@@ -409,7 +409,7 @@
   .zip-results .dynamics-profile-controls .dynamics-picker { flex:1; }
   .zip-results .dynamics-picker > summary { min-width:0; }
 }
-.zip-results :is(#human-review, #end-to-end-ablation, #joint-state-encoding, #interaction-fingerprints) { scroll-margin-top: 100px; }
+.zip-results :is(#human-review, #end-to-end-ablation, #joint-state-encoding, #interaction-fingerprints, #persona-identification) { scroll-margin-top: 100px; }
 .zip-results .gain-row strong { text-align: right; font-variant-numeric: tabular-nums; }
 
 

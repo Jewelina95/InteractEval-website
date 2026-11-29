@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
 const data=JSON.parse(fs.readFileSync('data/findings-v5.json','utf8'));
-assert.equal(data.findings.length,43);
+assert.equal(data.findings.length,44);
 assert.equal(data.categories.length,7);
 const ids=new Set(data.findings.map(f=>f.id));
-assert.equal(ids.size,43);
+assert.equal(ids.size,44);
 const categorized=data.categories.flatMap(c=>c.finding_ids);
-assert.equal(categorized.length,43);
-assert.equal(new Set(categorized).size,43);
+assert.equal(categorized.length,44);
+assert.equal(new Set(categorized).size,44);
 for(const f of data.findings){
  assert.ok(data.categories.find(c=>c.slug===f.category_slug)?.finding_ids.includes(f.id));
  assert.ok(f.summary_en&&f.limitation_en);
@@ -44,7 +44,7 @@ for(const f of data.findings.filter(f=>!f.results_topic)){
  assert.ok(/<table|evidence-bars|comparison-bars|architecture-comparison-grid/.test(html),f.id+' missing evidence');
 }
 c.location.hash='#key-findings';
-const approved=['F01','F07','F09','F14','F22','F26','F30','F49','F50','F51'];
+const approved=['F01','F07','F09','F14','F22','F26','F30','F49','F50','F51','F52'];
 assert.deepEqual(data.published_ids,approved);
 assert.deepEqual(data.homepage_ids,approved);
 const homepage=vm.runInContext('coreFindings(true)',c);
@@ -124,9 +124,9 @@ for(const group of groups){
 }
 console.log(`${measures.length} measures render in the requested paper hierarchy; main-result sensitivity and nested robustness destinations verified.`);
 
-for (const id of ['F49','F50','F51']) {
+for (const id of ['F49','F50','F51','F52']) {
  const finding=data.findings.find(f=>f.id===id);
- assert.ok(homepage.includes('topic=robustness&focus='+finding.results_card));
+ assert.ok(homepage.includes('topic='+finding.results_topic+'&focus='+finding.results_card));
 }
 assert.equal(c.published.agents.length,36);
 assert.equal(c.published.agents.filter(r=>r.architecture==='Claude Code').length,3);

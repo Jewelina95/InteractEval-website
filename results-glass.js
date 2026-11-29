@@ -313,10 +313,10 @@ function personas(publication) {
     card('Personas across interaction roles', '<div class="persona-profiles">'+table('Observed Assistant and User personas',
       ['Model','Assistant persona','User persona'], data.personas.map(row => [row.model,row.assistant,row.user]), {models:true})+'</div>',
       'Claude Opus 5.5 abstracts each model’s recurring Assistant and User traits from dialogue, Latent State, and Causal Chain records across 27 scenario cells, with 30 samples per cell. Equivalent traits use a common vocabulary.') +
-    card('Blind persona identification', researchBars([['Assistant',identification.assistant/100],['User',identification.user/100],['Random matching',1/11]]) +
+    '<div id="persona-identification">'+card('Recognizable interaction personas', researchBars([['Assistant',identification.assistant/100],['User',identification.user/100],['Random matching',1/11]]) +
       table('One-to-one identification from anonymized role-specific personas', ['Target role','Fixed counterpart','Accuracy'],
         [['Assistant','User: Claude Opus 5',format(identification.assistant,1)+'%'],['User','Assistant: Claude Opus 5',format(identification.user,1)+'%']]),
-      'For each target role in each of 27 scenario cells, Claude Opus 5.5 matches eleven anonymized dialogues to eleven independently shuffled personas, using each once. Evidence quotations are withheld. Each role has 297 assignments; random one-to-one matching has expected accuracy 9.1%.') +
+      'For each target role in each of 27 scenario cells, Claude Opus 5.5 matches eleven anonymized dialogues to eleven independently shuffled personas, using each once. Evidence quotations are withheld. Each role has 297 assignments; random one-to-one matching has expected accuracy 9.1%.')+'</div>' +
     card('Information-gap behavior', informationBehaviorTable(data),
       'Clarification is the proportion of assessed Assistant utterances requesting information needed for progress. Fabrication is the proportion containing an unsupported factual assertion. Model rows pool all assessed utterances. The final row reports across-model means separately for each information condition.'));
 }
