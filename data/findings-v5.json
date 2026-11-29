@@ -2749,8 +2749,8 @@
     },
     {
       "id": "F49",
-      "title_en": "Interaction-world reconstruction aligns with human understanding of interaction.",
-      "title_zh": "构建的交互世界与人类对交互的认知判断相契合。",
+      "title_en": "Interaction-world reconstruction aligns with human cognition.",
+      "title_zh": "交互世界重建符合人类认知。",
       "summary_en": "Human review supports the framework’s reconstruction of the interaction world and its behavioral judgments. Endorsement reaches 99.6% for Causal-Chain Update and 97.4% for Dialogue Control, while L1–L4 judgments each exceed 92%.",
       "evidence_summary_en": "Twenty-two trained reviewers assess 311 turn-level records. Endorsement is 84.4% for Latent State Update, 84.2% for the Stable Gate, 99.6% for Causal-Chain Update, and 97.4% for Dialogue Control; L1–L4 each exceed 92%.",
       "supporting_data": "Twenty-two trained reviewers assess 311 turn-level records. Endorsement is 84.4% for Latent State Update, 84.2% for the Stable Gate, 99.6% for Causal-Chain Update, and 97.4% for Dialogue Control; L1–L4 each exceed 92%.",

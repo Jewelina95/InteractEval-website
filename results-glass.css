@@ -384,6 +384,7 @@
 .zip-results .fingerprint-readout { min-height: 2.8em; margin-top: 22px; text-align: center; font-size: 13px; color: var(--muted); }
 .zip-results .persona-profiles td { min-width:250px; max-width:36ch; text-align:left; white-space:normal; line-height:1.65; }
 .zip-results .persona-profiles thead th { text-align:left; }
+.zip-results .archetype-table th:first-child { min-width:190px; white-space:nowrap; }
 .zip-results tfoot th, .zip-results tfoot td { border-top:1px solid var(--divider); }
 .zip-results .phenomena-controls { display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 20px; }
 .zip-results .phenomena-controls label { display:grid; gap:6px; color:var(--muted); font-size:12px; }

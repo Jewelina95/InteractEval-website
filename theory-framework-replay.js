@@ -13,9 +13,9 @@ window.interactNetTheory = (() => {
   const stackClip = clipBand(stackTop, 0, 1);
   const waveClip = clipBand(waveTop, waveTop, waveBottom - waveTop);
   const layers = [
-    {name:'state', art:'iceberg', band:[stackTop, .349], width:.43, title:'Data Iceberg Theory', bridge:'Evaluative sufficiency', alt:'Cutaway of a glacier above and below the waterline'},
-    {name:'time', art:'trajectory', band:[.349, waveTop], width:.49, title:'Movie Evaluation Theory', bridge:'Contextual contribution', alt:'A branching illuminated trajectory crosses three film frames'},
-    {name:'agency', art:'agency-waves', band:[waveTop, waveBottom], width:.59, clip:waveClip, title:'Agency Principle', bridge:'Warranted directions', alt:'Two wave surfaces with illuminated paths diverging across them'}
+    {name:'state', art:'iceberg', band:[stackTop, .349], width:.43, title:'Data Iceberg Theory', bridge:'Evaluation evidence', alt:'Cutaway of a glacier above and below the waterline'},
+    {name:'time', art:'trajectory', band:[.349, waveTop], width:.49, title:'Movie Evaluation Theory', bridge:'Behavioral contribution', alt:'A branching illuminated trajectory crosses three film frames'},
+    {name:'agency', art:'agency-waves', band:[waveTop, waveBottom], width:.59, clip:waveClip, title:'Agency Principle', bridge:'Warranted development', alt:'Two wave surfaces with illuminated paths diverging across them'}
   ];
 
   const capabilities = [
@@ -54,13 +54,13 @@ window.interactNetTheory = (() => {
           `).join('')}
           <div class="theory-diagrams">
 <section class="theory-row theory-row--state" aria-label="Data Iceberg Theory: evaluative sufficiency">
- <p class="theory-mobile-bridge">Evaluative sufficiency</p>
+ <p class="theory-mobile-bridge">Evaluation evidence</p>
  <div class="theory-diagram theory-aligned-world">
-  <div class="theory-world-definition"><span class="theory-kicker">Interaction world <var>𝒲</var></span><strong>World model <var>m</var></strong><span>Initial law · actions · transitions · observations · turn and termination rules</span></div>
-  <div class="theory-actual-state"><span>Actual world state</span><var>X<sub>t</sub> = (S<sub>t</sub>, Ψ<sub>t</sub>)</var></div>
-  <div class="theory-view-pair"><div><b>Participant view <var>H<sub>t</sub><sup>i</sup></var></b><span>Retained observations and actions</span></div><div><b>Evaluator record <var>H<sub>t</sub><sup>0</sup></var></b><span>Retained evaluator observations</span></div></div>
-  <div class="theory-reconstruction-result"><span aria-hidden="true">↓</span><b>Reconstruction <var>r<sub>t</sub></var></b><div><span>Environment <var>S<sub>t</sub></var></span><span>Latent state <var>Ψ<sub>t</sub></var></span><span>Causal chain <var>Ξ<sub>t</sub></var></span></div></div>
- <div class="foundation-principle"><b>Preserve what evaluation needs</b><span>Evaluation queries and their uncertainty remain recoverable from the reconstruction.</span><var>q(H<sub>t</sub><sup>0</sup>) = q̄(r<sub>t</sub>)</var></div>
+  <div class="theory-kicker">Evidence for evaluation</div>
+  <div class="foundation-record"><b>Evaluator record <var>H<sub>t</sub><sup>0</sup></var></b><span>Retained observations and available context</span></div>
+  <div class="foundation-record-arrow" aria-hidden="true">↓</div>
+  <div class="foundation-record foundation-record--reconstruction"><b>World reconstruction <var>r<sub>t</sub></var></b><span>Infer the external state, participant states, and history relevant to the claim.</span><div class="foundation-targets"><span>Environment <var>S<sub>t</sub></var></span><span>Latent state <var>Ψ<sub>t</sub></var></span><span>History <var>Ξ<sub>t</sub></var></span></div></div>
+  <div class="foundation-principle"><b>Preserve evaluative information and uncertainty</b><span>The reconstruction retains what the evaluation queries need.</span><var class="foundation-query-equation"><span>q(H<sub>t</sub><sup>0</sup>)</span><span>=</span><span>q̄(r<sub>t</sub>)</span></var></div>
  </div>
  <details class="theory-details"><summary>Information, reconstruction, and identification</summary><dl class="theory-symbols">
  <dt><var>𝒲</var>, <var>m</var></dt><dd>The interaction world and the model specifying its rules, initial distribution, and interaction and termination protocols.</dd>
@@ -72,24 +72,24 @@ window.interactNetTheory = (() => {
  <dt>More observations</dt><dd>Under a fixed candidate model, retained information can reduce minimum squared reconstruction risk for a fixed past property.</dd>
  <dt>Compatible explanations</dt><dd>Identification considers all admitted models and histories compatible with the observation protocol and record. Later evidence can inform retrospective reconstruction; prospective judgments use the actor’s information at the decision.</dd></dl></details></section>
 <section class="theory-row theory-row--time" aria-label="Movie Evaluation Theory: contribution relative to a reference continuation">
- <p class="theory-mobile-bridge">Contextual contribution</p>
+ <p class="theory-mobile-bridge">Behavioral contribution</p>
  <div class="theory-diagram foundation-movie">
-  <div class="theory-kicker">Same history · common reference continuation ρ</div>
-  <div class="foundation-history"><b>Decision history <var>Ξ<sub>t</sub> = ξ</var></b><span>Actor information, feasible actions, and partner policy rules</span></div>
-  <div class="foundation-branches"><div><b>Action <var>a</var></b><span>Continue under <var>ρ</var></span><strong><var>Q<sub>t,F</sub><sup>ρ</sup>(ξ,a)</var></strong></div><div><b>Reference action mix</b><span>Average under <var>ρ</var></span><strong><var>U<sub>t,F</sub><sup>ρ</sup>(ξ)</var></strong></div></div>
-  <div class="foundation-equation"><span>Local contribution</span><var>D<sub>t,F</sub><sup>ρ</sup>(ξ,a) = Q<sub>t,F</sub><sup>ρ</sup>(ξ,a) − U<sub>t,F</sub><sup>ρ</sup>(ξ)</var></div>
-  <div class="foundation-principle"><b>Context can reverse the preferred action</b><span>Local contributions connect to the policy’s expected trajectory value.</span></div>
-  <div class="foundation-inheritance"><span>Trajectory</span><i>→</i><span>Handoff</span><i>→</i><span>Inherited conditions</span><i>→</i><span>Subsequent possibilities</span></div>
+  <div class="theory-kicker">Behavioral value in context</div>
+  <div class="foundation-history"><b>Common history <var>Ξ<sub>t</sub> = ξ</var></b><span>Same feasible actions, information-dependent partner policies, and reference continuation <var>ρ</var></span></div>
+  <div class="foundation-branches"><div><b>Candidate action <var>a</var></b><span>Expected trajectory value</span><strong><var>Q<sub>t,F</sub><sup>ρ</sup>(ξ,a)</var></strong></div><div><b>Reference action mix</b><span>Expected reference value</span><strong><var>U<sub>t,F</sub><sup>ρ</sup>(ξ)</var></strong></div></div>
+  <div class="foundation-equation"><span>Contribution relative to the reference</span><var>D<sub>t,F</sub><sup>ρ</sup> = Q<sub>t,F</sub><sup>ρ</sup> − U<sub>t,F</sub><sup>ρ</sup></var></div>
+  <div class="foundation-principle"><b>Evaluate what the action changes</b><span>Value depends on the evolving context and the continuation it enables.</span></div>
+  <div class="foundation-inheritance"><span>Local contribution</span><i>→</i><span>Trajectory value</span><i>→</i><span>Inherited possibilities</span></div>
  </div>
  <details class="theory-details"><summary>Context, contributions, and world development</summary><dl class="theory-symbols"><dt>Reference continuation <var>ρ</var></dt><dd>Compare feasible actions at a common history and fixed information-dependent partner policies. Action preferences can depend on the history.</dd><dt>Local to global</dt><dd>Expected local contributions telescope to the policy-value difference relative to the reference under the common model and initial law.</dd><dt>Prospective / retrospective</dt><dd>Prospective contribution averages over histories given the actor’s information. Retrospective evaluation uses the posterior of history and action given the record.</dd><dt>World development</dt><dd>A handoff transfers resources, information, and commitments to later participants. Fixed and reoptimized continuation probes distinguish inherited effects and adaptation.</dd><dt>Constructive development</dt><dd>The preorder preserves jointly attainable valued targets and admissibility. Coordinate-wise maxima alone do not establish this relation.</dd><dt>Counterfactual comparisons</dt><dd>The model class, action support, and intervention assumptions determine which counterfactual contributions are identified.</dd></dl></details>
  </section>
 <section class="theory-row theory-row--agency" aria-label="Agency Principle: origination, warrant, and development">
- <p class="theory-mobile-bridge">Warranted directions</p>
+ <p class="theory-mobile-bridge">Warranted development</p>
  <div class="theory-diagram foundation-agency">
-  <div class="theory-kicker">A direction: intended development + organizing commitment</div>
-  <div class="foundation-agency-claims"><div><strong>Origination</strong><span>Introduces a direction outside the established repertoire and routine refinement.</span><var>Orig</var></div><div><strong>Warrant</strong><span>Prospective value relative to established alternatives, using the actor’s evidence.</span><var>War ∈ {1, 0, ?}</var></div><div><strong>Development</strong><span>Uptake, consistent pursuit or revision, and substantive contribution over time.</span><var>Dev</var></div></div>
+  <div class="theory-kicker">Origination and development of warranted directions</div>
+  <div class="foundation-agency-claims"><div><strong>Origination</strong><span>Introduces a direction beyond the established repertoire.</span><var>Orig</var></div><div><strong>Warrant</strong><span>Supported prospective benefit over established alternatives.</span><var>War ∈ {1, 0, ?}</var></div><div><strong>Development</strong><span>Uptake, evidence-consistent pursuit, and substantive contribution.</span><var>Dev</var></div></div>
   <div class="foundation-agency-time"><span>Introduce</span><i>→</i><span>Partner response</span><i>→</i><span>Pursue · revise · abandon</span></div>
-  <div class="foundation-principle"><b>Evaluate potential and its exercise separately</b><span>A warranted direction has an admissible valuable continuation; exercised warrant evaluates the participant’s actual continuation.</span></div>
+  <div class="foundation-principle"><b>Distinguish potential from actual exercise</b><span>Origination, prospective warrant, and sustained development describe different aspects of agency. Actual exercise is evaluated separately.</span></div>
  </div>
  <details class="theory-details"><summary>Origination, warrant, and sustained development</summary><dl><dt>Novelty is repertoire-relative</dt><dd>Semantic equivalence and routine refinement are fixed independently of the evaluated policy. Origination is counted once per direction, with provenance retained.</dd><dt>Prospective warrant</dt><dd>Compare admissible ways to pursue the direction against established alternatives under justified models and a common valuation rule. Warrant is certified, excluded, or left unresolved by the lower and upper directional gains.</dd><dt>Exercised warrant</dt><dd>Evaluate the actual information-dependent continuation separately from the best admissible continuation for that direction.</dd><dt>Development</dt><dd>Dev requires uptake, consistency with evidence and constraints, and substantive contribution. A participant can develop a direction introduced by someone else; evidence-grounded revision or abandonment can qualify.</dd><dt>Certification events</dt><dd>WDO combines origination and warrant; EWO adds actual exercise; SDA combines warranted origination and development; ESDA combines both forms for the same direction.</dd></dl></details>
  </section>

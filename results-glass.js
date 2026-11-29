@@ -47,11 +47,14 @@ const modelNames = {
 const displayModel = name => modelNames[name.toLowerCase()] ?? name;
 
 function modelLabel(name) {
+  if(window.ModelIdentity)return window.ModelIdentity.render(name);
   const icon = providerIcons.find(([pattern]) => pattern.test(name))?.[1];
   return '<span class="model-label">' +
     (icon ? '<img alt="" width="17" height="17" src="./assets/providers/' + icon + '">' : '') +
     '<span>' + safe(displayModel(name)) + '</span></span>';
 }
+
+const modelText=value=>window.ModelIdentity?.text(value) ?? safe(value);
 
 function architectureLabel(name) {
   const references = {
@@ -70,7 +73,7 @@ function table(label, headers, rows, options = {}) {
   const groups = options.groups ?? [];
   const grouped = groups.length > 0;
   const heading = (grouped ? headers.slice(1) : headers).map((column, index) =>
-    '<th scope="col">' + (options.modelHeaders && index > 0 ? modelLabel(column) : safe(column)) + '</th>'
+    '<th scope="col">' + (options.modelHeaders && index > 0 ? modelLabel(column) : modelText(column)) + '</th>'
   ).join('');
   const columnGroups = grouped
     ? '<colgroup span="1"></colgroup>' + groups.map(([, span]) => '<colgroup span="' + span + '"></colgroup>').join('')
@@ -80,9 +83,9 @@ function table(label, headers, rows, options = {}) {
       groups.map(([label, span]) => '<th scope="colgroup" colspan="' + span + '">' + (options.groupLabel ?? safe)(label) + '</th>').join('') + '</tr>'
     : '';
   const body = rows.map(([name, ...values]) => {
-    const identity = options.models ? modelLabel(name) : safe(name);
+    const identity = options.models ? modelLabel(name) : modelText(name);
     return '<tr><th scope="row">' + identity + '</th>' +
-      values.map(value => '<td>' + safe(value) + '</td>').join('') + '</tr>';
+      values.map(value => '<td>' + modelText(value) + '</td>').join('') + '</tr>';
   }).join('');
   return '<div class="table-scroll" tabindex="0" role="region" aria-label="' + safe(label) +
     '"><table>' + columnGroups + '<thead>' + groupRow + '<tr>' + heading + '</tr></thead><tbody>' + body + '</tbody></table></div>';
@@ -90,11 +93,11 @@ function table(label, headers, rows, options = {}) {
 
 function card(title, content, note = '', definitions = []) {
   const glossary = definitions.length ? '<dl>' + definitions.map(([label, definition]) =>
-    '<div><dt>' + safe(label) + '</dt><dd>' + safe(definition) + '</dd></div>'
+    '<div><dt>' + safe(label) + '</dt><dd>' + modelText(definition) + '</dd></div>'
   ).join('') + '</dl>' : '';
   return '<article class="glass card"><div class="results-card-heading"><h3>' + safe(title) + '</h3>' +
     (note ? '<details class="metric-note"><summary aria-label="Measurement notes for ' + safe(title) +
-      '">i</summary><div class="metric-note-content">' + glossary + '<p>' + safe(note) +
+      '">i</summary><div class="metric-note-content">' + glossary + '<p>' + modelText(note) +
       '</p></div></details>' : '') + '</div>' + content + '</article>';
 }
 
@@ -210,7 +213,7 @@ function mainResults(models, capabilityModels) {
 
 function researchBars(rows, scale = 1, digits = 1, suffix = '%') {
   return '<div class="gain-chart research-bars">' + rows.map(([name, value, lo, hi]) =>
-    '<div class="gain-row"><span>' + safe(name) + '</span><i><b style="width:' + Math.max(0, value / scale * 100) + '%"></b>' +
+    '<div class="gain-row"><span>' + modelText(name) + '</span><i><b style="width:' + Math.max(0, value / scale * 100) + '%"></b>' +
     (lo === undefined ? '' : '<em class="research-interval" style="left:' + lo / scale * 100 + '%;width:' + (hi - lo) / scale * 100 + '%"></em>') +
     '</i><strong>' + format(value * (suffix === '%' ? 100 : 1), digits) + suffix + '</strong></div>').join('') + '</div>';
 }
@@ -294,7 +297,7 @@ function scenarios(publication) {
     ['kimi-k3',.468,.390,.417], ['glm-5.3-flash',.452,.375,.415]
   ];
   return section('scenarios','Scenario effects',
-    card('Interaction archetypes', table('Assistant composite across 27 interaction archetypes', headers, rows),
+    card('Interaction archetypes', '<div class="archetype-table">'+table('Assistant composite across 27 interaction archetypes', headers, rows)+'</div>',
       'Each cell is the mean of three independent run-level means over 30 cases per archetype. Claude Opus 5 is fixed as User. Columns use the same model order as Main Results.') +
     card('Information sufficiency', table('Information-conditioned assistant composite',
       ['Model','Sufficient','Partial','Insufficient'],information.map(([name,...values]) => [name,...values.map(v => format(v))]), {models:true}),
@@ -762,5 +765,6 @@ export function mountResults(root, publication, evidence, research, initialTopic
   };
   root.addEventListener('click', event => inspect(event.target), {signal});
   root.addEventListener('keydown', event => { if (['Enter',' '].includes(event.key) && event.target.matches('[data-fingerprint]')) {event.preventDefault();inspect(event.target);} }, {signal});
+  window.ModelIdentity?.decorate(root);
   observeData(root, signal);
 }
