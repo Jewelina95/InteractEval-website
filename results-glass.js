@@ -406,19 +406,93 @@ function interestPanel(episode, lastTurn, index) {
     '<div class="interest-readout" data-trajectory-summary="' + index + '" aria-live="polite"></div></div>';
 }
 
-function dynamicsChart(data, metric = 'scores', selected = 'all') {
-  const colors = ['#e9c58a','#a7b9c7','#c3a6ca','#a1bfa7','#c8aa8c','#8faebb','#bdb47d','#c98976','#999cc2','#d2b79e','#8ea895'];
-  const x = t => 58+(Math.log2(t)/4)*610;
-  const y = v => 280-(metric==='reach'?v/100:v)*235;
-  const labels = {scores:'Assistant score',interest:'Post-reply User Interest',reach:'Episode reach (%)'};
-  const filtered = data.dynamics.filter(row => selected === 'all' || row.model === selected);
-  return '<svg class="aggregate-dynamics-chart" viewBox="0 0 730 330" role="img" aria-label="'+labels[metric]+' at Assistant turns 1, 2, 4, 8, 16">'+
-    [0,.25,.5,.75,1].map(v => '<line class="fingerprint-grid" x1="58" x2="668" y1="'+y(metric==='reach'?v*100:v)+'" y2="'+y(metric==='reach'?v*100:v)+'"/><text x="46" y="'+(y(metric==='reach'?v*100:v)+4)+'" text-anchor="end">'+(metric==='reach'?format(v*100,0):format(v,2))+'</text>').join('') +
-    data.turns.map(t => '<text x="'+x(t)+'" y="302" text-anchor="middle">'+t+'</text>').join('')+'<text x="363" y="325" text-anchor="middle">Assistant turn</text>'+
-    filtered.map(row => {
-      const color = colors[data.model_order.indexOf(row.model)];
-      return '<polyline points="'+row[metric].map((v,i) => x(data.turns[i])+','+y(v)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.1"/>'+row[metric].map((v,i) => '<circle cx="'+x(data.turns[i])+'" cy="'+y(v)+'" r="3.5" fill="'+color+'"><title>'+safe(displayModel(row.model))+' · turn '+data.turns[i]+': '+format(v,metric==='reach'?0:3)+(metric==='reach'?'%':'')+'</title></circle>').join('');
-    }).join('')+'</svg><div class="fingerprint-legend">'+filtered.map(row => '<span><i style="background:'+colors[data.model_order.indexOf(row.model)]+'"></i>'+safe(displayModel(row.model))+'</span>').join('')+'</div>';
+const dynamicsLabels={scores:'Assistant score',interest:'User Interest',reach:'Episode reach'};
+
+function dynamicsChart(data, metric = 'scores', selected = data.model_order[0], activeTurn = 4) {
+  const model=data.dynamics.find(row=>row.model===selected);
+  const width=680,height=290,start=44,end=650,top=18,bottom=238;
+  const x=index=>start+(end-start)*index/(data.turns.length-1);
+  const normalized=value=>metric==='reach'?value/100:value;
+  const y=value=>bottom-normalized(value)*(bottom-top);
+  const ranges=data.turns.map((_,i)=>{
+    const values=data.dynamics.map(row=>row[metric][i]).sort((a,b)=>a-b);
+    const middle=(values.length-1)/2;
+    return {min:values[0],max:values.at(-1),median:(values[Math.floor(middle)]+values[Math.ceil(middle)])/2};
+  });
+  const point=(value,index)=>x(index)+','+y(value);
+  const band=[...ranges.map((r,i)=>point(r.max,i)),...ranges.map((r,i)=>point(r.min,i)).reverse()].join(' ');
+  const grid=[0,.25,.5,.75,1].map(value=>'<line class="chart-gridline" x1="'+start+'" x2="'+end+'" y1="'+y(metric==='reach'?value*100:value)+'" y2="'+y(metric==='reach'?value*100:value)+'"/><text x="32" y="'+(y(metric==='reach'?value*100:value)+4)+'" text-anchor="end">'+(metric==='reach'?format(value*100,0)+'%':format(value,2))+'</text>').join('');
+  const ticks=data.turns.map((turn,i)=>'<text x="'+x(i)+'" y="264" text-anchor="middle">'+turn+'</text>').join('');
+  const dots=model[metric].map((value,index)=>'<g class="chart-point'+(index===activeTurn?' is-selected':'')+'" data-dynamics-turn="'+index+'" role="button" tabindex="0" aria-pressed="'+(index===activeTurn)+'" aria-label="'+safe(displayModel(selected)+', turn '+data.turns[index]+', '+dynamicsLabels[metric]+': '+format(value,metric==='reach'?0:3)+(metric==='reach'?'%':''))+'"><circle class="point-hit" cx="'+x(index)+'" cy="'+y(value)+'" r="23"/><circle class="point-mark" cx="'+x(index)+'" cy="'+y(value)+'" r="'+(index===activeTurn?5.2:3.3)+'"/></g>').join('');
+  return '<svg class="line-chart dynamics-line-chart" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+safe(displayModel(selected)+' '+dynamicsLabels[metric]+' with across-model median and range')+'"><polygon class="profile-range-band" points="'+band+'"/>'+grid+ticks+'<text x="347" y="287" text-anchor="middle">Assistant turn</text><polyline class="profile-median" points="'+ranges.map((r,i)=>point(r.median,i)).join(' ')+'"/><g class="chart-series"><polyline points="'+model[metric].map(point).join(' ')+'"/>'+dots+'</g></svg>';
+}
+
+function dynamicsReadout(data, metric, selected, activeTurn) {
+  const row=data.dynamics.find(row=>row.model===selected);
+  const value=metric==='reach'?format(row[metric][activeTurn],0)+'%':format(row[metric][activeTurn]);
+  return '<strong>'+value+'</strong><p class="profile-level">Turn '+data.turns[activeTurn]+' · '+safe(dynamicsLabels[metric])+'</p><p class="profile-score-model">'+modelLabel(selected)+'</p><p class="dynamics-context">'+format(row.reach[activeTurn],0)+'% episode reach<br>Mean episode length '+format(row.mean_turns,1)+' turns</p>';
+}
+
+function dynamicsProfile(data) {
+  const selected=data.model_order[0],metric='scores',activeTurn=4;
+  const picker=modelPicker(data.model_order.map(name=>({name})))
+    .replace('class="profile-picker"','class="profile-picker dynamics-picker"')
+    .replace('id="profile-choice"','id="dynamics-choice"')
+    .replaceAll('data-profile=','data-dynamics-model=')
+    .replace('Capability profile models','Interaction dynamics models');
+  return '<article class="profile glass dynamics-profile"><div class="profile-controls"><h3>Interaction profile</h3><div class="dynamics-profile-controls"><label class="dynamics-measure"><span class="visually-hidden">Measure</span><select id="dynamics-metric">'+Object.entries(dynamicsLabels).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+'</select></label>'+picker+'</div></div><div class="profile-layout"><div class="profile-readout" id="dynamics-readout" aria-live="polite">'+dynamicsReadout(data,metric,selected,activeTurn)+'</div><div class="profile-plot"><div id="aggregate-dynamics">'+dynamicsChart(data,metric,selected,activeTurn)+'</div><ul class="profile-legend"><li>Selected model</li><li>Across-model median</li><li>Across-model range</li></ul></div></div></article>';
+}
+
+function setupDynamicsProfile(root,data,signal) {
+  let selected=data.model_order[0],activeTurn=4;
+  const picker=root.querySelector('.dynamics-picker');
+  const readout=root.querySelector('#dynamics-readout');
+  const chart=root.querySelector('#aggregate-dynamics');
+  const metric=root.querySelector('#dynamics-metric');
+  const options=[...picker.querySelectorAll('[data-dynamics-model]')];
+  const refreshReadout=()=>{
+    readout.innerHTML=dynamicsReadout(data,metric.value,selected,activeTurn);
+    chart.querySelectorAll('[data-dynamics-turn]').forEach(point=>{
+      const chosen=Number(point.dataset.dynamicsTurn)===activeTurn;
+      point.classList.toggle('is-selected',chosen);
+      point.setAttribute('aria-pressed',String(chosen));
+      point.querySelector('.point-mark').setAttribute('r',chosen?'5.2':'3.3');
+    });
+  };
+  const refreshModel=()=>{
+    chart.innerHTML=dynamicsChart(data,metric.value,selected,activeTurn);
+    refreshReadout();
+  };
+  root.addEventListener('click',event=>{
+    const choice=event.target.closest('[data-dynamics-model]');
+    if(choice){
+      selected=data.model_order[Number(choice.dataset.dynamicsModel)];
+      root.querySelector('#dynamics-choice').innerHTML=modelLabel(selected);
+      options.forEach(option=>option.setAttribute('aria-pressed',String(option===choice)));
+      picker.open=false;refreshModel();
+    }
+    const point=event.target.closest('[data-dynamics-turn]');
+    if(point){activeTurn=Number(point.dataset.dynamicsTurn);refreshReadout();}
+  },{signal});
+  metric.addEventListener('change',refreshModel,{signal});
+  root.addEventListener('keydown',event=>{
+    const point=event.target.closest('[data-dynamics-turn]');
+    if(point&&['Enter',' ','ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+      event.preventDefault();
+      const index=Number(point.dataset.dynamicsTurn);
+      activeTurn=event.key==='Home'?0:event.key==='End'?data.turns.length-1:event.key==='ArrowLeft'?Math.max(0,index-1):event.key==='ArrowRight'?Math.min(data.turns.length-1,index+1):index;
+      refreshReadout();
+      chart.querySelector('[data-dynamics-turn="'+activeTurn+'"]').focus();
+    }
+    if(event.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();}
+    const current=options.indexOf(event.target);
+    if(event.target===picker.querySelector('summary')&&event.key==='ArrowDown'){
+      event.preventDefault();picker.open=true;options[data.model_order.indexOf(selected)].focus();
+    }else if(current!==-1&&['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
+      event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?options.length-1:Math.max(0,Math.min(options.length-1,current+(event.key==='ArrowDown'?1:-1)));options[next].focus();
+    }
+  },{signal});
+  document.addEventListener('click',event=>{if(!picker.contains(event.target))picker.open=false;},{signal});
 }
 
 function dynamics(publication, episodes) {
@@ -428,8 +502,7 @@ function dynamics(publication, episodes) {
   const groups=[...data.turns.map(t => ['Turn '+t,3]),['Episode length',1]];
   const lastTurn=Math.max(...episodes.map(e => e.turns.at(-1)));
   return section('dynamics','Interaction dynamics',
-    card('Capability and engagement over time','<div class="phenomena-controls"><label>Measure<select id="dynamics-metric"><option value="scores">Assistant score</option><option value="interest">User Interest</option><option value="reach">Episode reach</option></select></label><label>Model<select id="dynamics-model"><option value="all">All models</option>'+data.model_order.map(n => '<option value="'+n+'">'+safe(displayModel(n))+'</option>').join('')+'</select></label></div><div id="aggregate-dynamics">'+dynamicsChart(data)+'</div>',
-      'Score and post-reply Interest average only episodes reaching that Assistant turn. Reach uses all evaluated episodes as its denominator. Observations are at turns 1, 2, 4, 8, and 16; horizontal positions follow those doubling intervals.') +
+    dynamicsProfile(data) +
     card('Turn-indexed results',table('Score, reach, interest and mean episode length',headers,rows,{models:true,groups}),
       'Mean turns is the observed number of Assistant turns per episode, including administratively truncated episodes. All eleven models use the reference configuration.') +
     card('Goal attainment and successful closure', table('Initial goal success and online successful closure',
@@ -677,10 +750,7 @@ export function mountResults(root, publication, evidence, research, initialTopic
     scenarios(publication) + personas(publication) + participants(publication) +
     dynamics(publication, episodes) + creativity(publication) + costs(publication);
   setupInteractions(root, pairingModels, capabilityModels, matrix, episodes, initialTopic, signal, phenomena);
-  root.addEventListener('change', event => {
-    if (!['dynamics-metric','dynamics-model'].includes(event.target.id)) return;
-    root.querySelector('#aggregate-dynamics').innerHTML = dynamicsChart(phenomena, root.querySelector('#dynamics-metric').value, root.querySelector('#dynamics-model').value);
-  }, {signal});
+  setupDynamicsProfile(root,phenomena,signal);
   const focus = new URLSearchParams(location.hash.split('?')[1] || '').get('focus');
   if (focus) requestAnimationFrame(() => root.querySelector('#' + CSS.escape(focus))?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   const inspect = target => {

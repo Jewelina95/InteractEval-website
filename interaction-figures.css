@@ -215,6 +215,7 @@
 .future-table-scroll .future-results { min-width:540px; }
 .future-results :is(th, td) { padding: 7px 5px; border-bottom: 1px solid #4a3b25; text-align: end; }
 .future-results th:first-child { text-align: start; }
+.future-results :is(th,td):not(:first-child) { text-align:center; }
 .future-model { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
 .future-model :is(img, svg) { width: 17px; height: 17px; flex: none; }
 .future-model--code { display: inline-grid; grid-template-columns: 17px max-content; }

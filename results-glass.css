@@ -393,6 +393,22 @@
 .zip-results .pair-matrix td strong { color:var(--accent); }
 .zip-results .pair-matrix td sup { font-size:9px; margin-left:2px; }
 .zip-results .pair-matrix td:not(:has(button)) { text-align:center; }
+.zip-results table { text-align:center; }
+.zip-results table td, .zip-results table thead th:not(:first-child),
+.zip-results table thead tr:not(:first-child) th,
+.zip-results table tfoot th:not(:first-child) { text-align:center; }
+.zip-results table :is(thead,tbody,tfoot) th:first-child { text-align:left; }
+.zip-results table thead tr:not(:first-child) th { text-align:center; }
+.zip-results .persona-profiles table :is(th,td) { text-align:left; }
+.zip-results .dynamics-profile-controls { display:flex; align-items:center; gap:12px; max-width:100%; }
+.zip-results .dynamics-measure select { min-height:37px; border:1px solid rgb(255 255 255 / 21%); border-radius:11px; background:rgb(255 255 255 / 8%); color:inherit; padding:6px 28px 6px 10px; font:13px 'DM Sans',sans-serif; }
+.zip-results .dynamics-measure option { background:var(--surface-raised); }
+.zip-results .profile-readout .dynamics-context { margin-top:15px; color:var(--muted); font-size:12px; line-height:1.65; }
+@media(max-width:600px){
+  .zip-results .dynamics-profile-controls { width:100%; flex-wrap:wrap; gap:10px; }
+  .zip-results .dynamics-profile-controls .dynamics-picker { flex:1; }
+  .zip-results .dynamics-picker > summary { min-width:0; }
+}
 .zip-results :is(#human-review, #end-to-end-ablation, #joint-state-encoding, #interaction-fingerprints) { scroll-margin-top: 100px; }
 .zip-results .gain-row strong { text-align: right; font-variant-numeric: tabular-nums; }
 
