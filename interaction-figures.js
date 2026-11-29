@@ -1,7 +1,7 @@
 "use strict";
 
-const systemImage = './assets/research/pipeline/interactnet-pipeline-v187.svg';
-const systemPdf = './assets/research/pipeline/interactnet-pipeline-v187.pdf';
+const systemImage = './assets/research/pipeline/interactnet-pipeline-v188.svg';
+const systemPdf = './assets/research/pipeline/interactnet-pipeline-v188.pdf';
 
 function interactionFigure(kind) {
   if (kind === 'motivation') return window.whyInteractionFigure();
