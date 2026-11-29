@@ -13,9 +13,9 @@ window.interactNetTheory = (() => {
   const stackClip = clipBand(stackTop, 0, 1);
   const waveClip = clipBand(waveTop, waveTop, waveBottom - waveTop);
   const layers = [
-    {name:'state', art:'iceberg', band:[stackTop, .349], width:.43, title:'Data Iceberg Theory', bridge:'World reconstruction', alt:'Cutaway of a glacier above and below the waterline'},
-    {name:'time', art:'trajectory', band:[.349, waveTop], width:.49, title:'Movie Evaluation Theory', bridge:'Causal modeling', alt:'A branching illuminated trajectory crosses three film frames'},
-    {name:'agency', art:'agency-waves', band:[waveTop, waveBottom], width:.59, clip:waveClip, title:'Agency Principle', bridge:'Capability attribution', alt:'Two wave surfaces with illuminated paths diverging across them'}
+    {name:'state', art:'iceberg', band:[stackTop, .349], width:.43, title:'Interaction World', bridge:'Information views', alt:'Cutaway of a glacier above and below the waterline'},
+    {name:'time', art:'trajectory', band:[.349, waveTop], width:.49, title:'Sequential Interaction', bridge:'Causal reconstruction', alt:'A branching illuminated trajectory crosses three film frames'},
+    {name:'agency', art:'agency-waves', band:[waveTop, waveBottom], width:.59, clip:waveClip, title:'Behavioral Measurement', bridge:'Capability adjudication', alt:'Two wave surfaces with illuminated paths diverging across them'}
   ];
 
   const capabilities = [
@@ -30,12 +30,12 @@ window.interactNetTheory = (() => {
   function render(){
     return `<section class="theory-story" aria-labelledby="theory-story-title">
       <div class="theory-entry">
-        <a href="#theoretical-framework" aria-label="Continue to the three theories of interaction"><span aria-hidden="true">↓</span></a>
+        <a href="#theoretical-framework" aria-label="Continue to the theory of interaction evaluation"><span aria-hidden="true">↓</span></a>
       </div>
       <div class="theory-curtain" aria-hidden="true"></div>
       <div class="theory-board" id="theoretical-framework">
         <header class="theory-heading">
-          <h2 id="theory-story-title">Three theories of interaction</h2>
+          <h2 id="theory-story-title">The theory behind interaction evaluation</h2>
           <button class="theory-replay" type="button" hidden aria-label="Replay animation" title="Replay animation"><span class="replay-glyph" aria-hidden="true"></span></button>
         </header>
         <div class="theory-layout">
@@ -52,63 +52,34 @@ window.interactNetTheory = (() => {
             <div class="theory-morph theory-morph--${name}" aria-hidden="true" style="--world-image:url('${image}')${clip ? `;clip-path:${clip}` : ''}"></div>
           `).join('')}
           <div class="theory-diagrams">
-            <section class="theory-row theory-row--state" aria-label="World reconstruction">
-              <p class="theory-mobile-bridge">World reconstruction</p>
-              <div class="theory-diagram theory-diagram--state">
-                <div class="theory-state-flow">
-                  <ul class="theory-state-inputs" aria-label="Components of the interaction world">
-                    <li class="theory-node"><strong>Scene <var>S<sub>t</sub></var></strong></li>
-                    <li class="theory-node"><strong>Latent state <var>&Psi;<sub>t</sub></var></strong></li>
-                    <li class="theory-node"><strong>Causal chain <var>E<sub>t</sub></var></strong></li>
-                  </ul>
-                  <i class="theory-reconstruction-link" aria-hidden="true"></i>
-                  <div class="theory-node theory-node--outcome">
-                    <strong>Interaction world <var>W<sub>t</sub></var></strong>
-                    <span><var>W<sub>t</sub> = (S<sub>t</sub>, Ψ<sub>t</sub>, E<sub>t</sub>)</var></span>
-                  </div>
-                </div>
-              </div>
-              <details class="theory-details">
-                <summary>What do the symbols mean?</summary>
-                <dl class="theory-symbols">
-                  <dt><var>t</var></dt><dd>The current exchange.</dd>
-                  <dt><var>W<sub>t</sub></var></dt><dd>An operational reconstruction of the interaction world inferred from observable behavior and available context.</dd>
-                  <dt><var>S<sub>t</sub></var></dt><dd>The effective scene, including roles, objectives, rules, and constraints.</dd>
-                  <dt><var>Ψ<sub>t</sub></var></dt><dd>The evaluator’s estimate of the participants’ states, based on the available evidence.</dd>
-                  <dt><var>E<sub>t</sub></var></dt><dd>The causal chain groups prior events <var>P<sub>t</sub></var>, the current event <var>C<sub>t</sub></var>, and possible future paths <var>F<sub>t</sub></var>.</dd>
-                </dl>
-              </details>
-            </section>
-            <section class="theory-row theory-row--time" aria-label="Causal modeling">
-              <p class="theory-mobile-bridge">Causal modeling</p>
-              <div class="theory-diagram theory-diagram--timeline">
-                <p class="theory-timeline-label">Causal chain <var>E<sub>t</sub></var></p>
-                <div class="theory-timeline">
-                  <ul class="theory-past-inputs" aria-label="Past information"><li>Memory</li><li>Causes</li></ul>
-                  <svg class="theory-flow-in" viewBox="0 0 30 100" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 25 H7 Q13 25 13 33 V42 Q13 50 21 50 H28 M0 75 H7 Q13 75 13 67 V58 Q13 50 21 50 M22 44 L28 50 L22 56"/>
-                  </svg>
-                  <div class="theory-node"><strong>Past <var>P<sub>t</sub></var></strong></div>
-                  <div class="theory-node"><strong>Current <var>C<sub>t</sub></var></strong></div>
-                  <div class="theory-node theory-node--future"><strong>Future <var>F<sub>t</sub></var></strong></div>
-                  <svg class="theory-path-brace" viewBox="0 0 28 100" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 50 H8"/>
-                    <path stroke-dasharray="3 3" d="M8 50 V12 H26 M8 50 V37 H26 M8 50 V63 H26 M8 63 V88 H26"/>
-                    <path d="m22 9 4 3-4 3 m0 19 4 3-4 3 m0 20 4 3-4 3 m0 19 4 3-4 3"/>
-                  </svg>
-                  <ul class="theory-transitions" aria-label="Candidate path labels">
-                    <li><span aria-hidden="true">↗</span> Advance</li>
-                    <li><span aria-hidden="true">→</span> Maintain</li>
-                    <li><span aria-hidden="true">↘</span> Degrade</li>
-                    <li><span aria-hidden="true">×</span> Collapse</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+<section class="theory-row theory-row--state" aria-label="Interaction world and information views">
+ <p class="theory-mobile-bridge">World and information</p>
+ <div class="theory-diagram theory-aligned-world">
+  <div class="theory-world-definition"><span class="theory-kicker">Interaction world <var>𝒲</var></span><strong>World model <var>m</var></strong><span>Rules · initial conditions · interaction and termination protocols</span></div>
+  <div class="theory-actual-state"><span>Actual world state</span><var>X<sub>t</sub> = (S<sub>t</sub>, Ψ<sub>t</sub>)</var></div>
+  <div class="theory-view-pair"><div><b>Participant view <var>H<sub>t</sub><sup>i</sup></var></b><span>Role-conditioned information + dialogue history</span></div><div><b>Evaluator record <var>H<sub>t</sub><sup>0</sup></var></b><span>Information available for reconstruction and judgment</span></div></div>
+  <div class="theory-reconstruction-result"><span aria-hidden="true">↓</span><b>Reconstruction <var>r<sub>t</sub></var></b><div><span>Environment <var>S&#770;<sub>t</sub></var></span><span>Latent state <var>Ψ&#770;<sub>t</sub></var></span><span>Causal chain <var>E<sub>t</sub></var></span></div></div>
+ </div>
+ <details class="theory-details"><summary>World states, information, and records</summary><dl class="theory-symbols">
+ <dt><var>𝒲</var>, <var>m</var></dt><dd>The interaction world and the model specifying its rules, initial distribution, and interaction and termination protocols.</dd>
+ <dt><var>S<sub>t</sub></var>, <var>Ψ<sub>t</sub></var></dt><dd>The actual external state and participant states. Together they form <var>X<sub>t</sub></var>.</dd>
+ <dt><var>β</var></dt><dd>The joint distribution of initial world states and initial information induced by sample construction.</dd>
+ <dt><var>H<sub>t</sub><sup>i</sup></var></dt><dd>Information available to participant <var>i</var> at a decision: the role-conditioned view and dialogue history.</dd>
+ <dt><var>H<sub>t</sub><sup>0</sup></var></dt><dd>The information available to the evaluator, recorded in the Evaluator Record.</dd>
+ <dt><var>r<sub>t</sub></var></dt><dd>The reconstruction output, including the Effective Environment <var>S&#770;<sub>t</sub></var>, Latent State Record <var>Ψ&#770;<sub>t</sub></var>, and Causal Chain <var>E<sub>t</sub></var>.</dd></dl></details></section>
+<section class="theory-row theory-row--time" aria-label="Sequential interaction and causal reconstruction">
+ <p class="theory-mobile-bridge">Evolution and reconstruction</p>
+ <div class="theory-diagram theory-aligned-time">
+  <div class="theory-kicker">Interaction unfolds through actions</div>
+  <div class="theory-action-flow"><span>Information<br/><var>H<sub>t</sub><sup>i</sup></var></span><i>→</i><span>Policy<br/><var>π<sup>i</sup></var></span><i>→</i><span>Action<br/><var>A<sub>t</sub></var></span><i>→</i><span>Next state<br/><var>X<sub>t+1</sub></var></span></div>
+  <div class="theory-history-line">Full history <var>Ξ<sub>t</sub></var> <span>→</span> Terminated trajectory <var>τ = Ξ<sub>T</sub></var></div>
+  <div class="theory-chain-record"><div class="theory-kicker">Reconstructed causal chain <var>E<sub>t</sub></var></div><div class="theory-chain-flow"><div><b>Past <var>P<sub>t</sub></var></b><span>Memory · causes</span></div><i>→</i><div><b>Current <var>C<sub>t</sub></var></b><span>Plot point · attention</span></div><i>⇢</i><div><b>Future <var>F<sub>t</sub></var></b><span>Projected paths</span></div></div><div class="theory-path-options"><span>↗ Advance</span><span>→ Maintain</span><span>↘ Degrade</span><span>× Collapse</span></div></div>
+ </div><details class="theory-details"><summary>Actions, histories, and projected paths</summary><dl class="theory-symbols"><dt><var>π<sup>i</sup></var>, <var>A<sub>t</sub></var></dt><dd>The participant policy, implemented by a User or Assistant Model and its running configuration, produces the current utterance or another permitted action.</dd><dt><var>Ξ<sub>t</sub></var>, <var>τ</var></dt><dd>The complete world-evolution history and its terminated trajectory. The visible transcript records the dialogue within that process.</dd><dt><var>E<sub>t</sub></var></dt><dd>A reconstructed record organizing prior events, the current event, and possible consequences. Future paths are projections used to assess the developing interaction.</dd><dt><var>T</var></dt><dd>The termination time, set by the terminal-control boundary.</dd></dl></details>
+ </section>
             <section class="theory-row theory-row--agency" aria-label="Capability attribution">
-              <p class="theory-mobile-bridge">Capability attribution</p>
-              <div class="theory-diagram theory-diagram--levels">
-                <ol class="theory-levels" aria-label="Six levels of assistant capability">
+              <p class="theory-mobile-bridge">Behavioral measurement</p>
+              <div class="theory-diagram theory-diagram--levels"><div class="theory-measurement-flow"><span>Evaluator record <var>H<sub>t</sub><sup>0</sup></var></span><i>→</i><span>Reconstruction + Judge<br/><var>M<sub>e</sub></var></span><i>→</i><span>Evidence + grades<br/><var>Y<sub>e</sub></var></span></div>
+                <ol class="theory-levels" aria-label="Six levels of behavioral measurement">
                   ${capabilities.map(([label], index) => `<li><strong>L${index + 1}</strong><span>${label}</span></li>`).join('')}
                 </ol>
                 <div class="theory-capabilities">

@@ -1,7 +1,7 @@
 "use strict";
 
-const systemImage = './assets/research/pipeline/interactnet-pipeline-v182.svg';
-const systemPdf = './assets/research/pipeline/interactnet-pipeline-v182.pdf';
+const systemImage = './assets/research/pipeline/interactnet-pipeline-v184.svg';
+const systemPdf = './assets/research/pipeline/interactnet-pipeline-v184.pdf';
 
 function interactionFigure(kind) {
   if (kind === 'motivation') return window.whyInteractionFigure();
@@ -20,7 +20,7 @@ function interactionFigure(kind) {
           </figcaption>
           <div class="interaction-picture pipeline-picture" tabindex="0" role="region" aria-label="Full evaluation pipeline">
             <img src="${systemImage}" width="2265" height="925" loading="lazy" decoding="async"
-              alt="Full evaluation pipeline, from the scene and dialogue transcript on the left, through interaction-world reconstruction in the center, to capability adjudication and terminal decisions on the right."/>
+              alt="Full evaluation pipeline, from the effective environment and dialogue transcript on the left, through interaction-world reconstruction in the center, to capability adjudication and terminal decisions on the right."/>
           </div>
         </figure>
       </div>
