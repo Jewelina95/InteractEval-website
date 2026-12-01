@@ -1,7 +1,7 @@
 "use strict";
 
-const systemImage = './assets/research/pipeline/interactnet-pipeline-v188.svg';
-const systemPdf = './assets/research/pipeline/interactnet-pipeline-v188.pdf';
+const systemImage = './assets/research/pipeline/interactnet-pipeline-v192.svg';
+const systemPdf = './assets/research/pipeline/interactnet-pipeline-v192.pdf';
 
 function interactionFigure(kind) {
   if (kind === 'motivation') return window.whyInteractionFigure();
@@ -21,7 +21,7 @@ function interactionFigure(kind) {
           <div class="interaction-picture pipeline-picture" tabindex="0" role="region" aria-label="Full evaluation pipeline">
             <img src="${systemImage}" width="2265" height="925" loading="lazy" decoding="async"
               alt="Full evaluation pipeline, from the effective environment and dialogue transcript on the left, through interaction-world reconstruction in the center, to capability adjudication and terminal decisions on the right."/>
-          </div><p class="pipeline-notation-note">Symbols on reconstruction modules denote their inference targets; the inferred records belong to <var>r<sub>t</sub></var>.</p>
+          </div><p class="pipeline-notation-note">Symbols on reconstruction modules denote their inference targets; the updated records belong to <var>r<sub>t+1</sub></var>.</p>
         </figure>
       </div>
     </div>
